@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#0f172a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="فغوشاین KING ASAD">
-    <title>آکادمی فغوشاین آلمان - KING ASAD</title>
-    <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D8%A2%DA%A9%D8%A7%D8%AF%D9%85%DB%8C%20%D9%81%D8%BA%D9%88%D8%B4%D8%A7%DB%8C%D9%86%20%D8%A2%D9%84%D9%85%D8%A7%D9%86%20-%20KING%20ASAD%22%2C%22short_name%22%3A%22KING%20ASAD%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%7D">
+    <meta name="apple-mobile-web-app-title" content="DEUTSCHE FÜHRERSCHEIN AKADEMIE">
+    <title>DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD</title>
+    <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22DEUTSCHE%20F%C3%9CHRERSCHEIN%20AKADEMIE%20-%20KING%20ASAD%22%2C%22short_name%22%3A%22F%C3%BChrerAkademie%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520100%2520100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%25230f172a%27%2F%253E%253Ctext%2520x%3D%2750%27%2520y%3D%2764%27%2520font-size%3D%2752%27%2520text-anchor%3D%27middle%27%253E%25F0%259F%259A%2597%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%3A%22any%22%2C%22type%3A%27image%2Fsvg%2Bxml%27%2C%22purpose%3A%27any%20maskable%27%7D%5D%7D">
     <style>
         /* ==================== DESIGN TOKENS & BASE STYLES ==================== */
         :root {
@@ -201,32 +201,37 @@
         .car-sticker-stage {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 2px 8px;
-            border-radius: 10px;
-            background: rgba(30, 41, 59, 0.72);
-            border: 1px solid rgba(250, 204, 21, 0.35);
+            gap: 8px;
+            padding: 3px 10px;
+            border-radius: 11px;
+            background: rgba(30, 41, 59, 0.78);
+            border: 1px solid rgba(250, 204, 21, 0.42);
             max-width: 100%;
+            direction: ltr;
+            unicode-bidi: isolate;
         }
 
         .car-sticker-text {
             display: inline-block;
             min-height: 1.2em;
             white-space: nowrap;
+            direction: ltr;
+            font-family: var(--font-ltr);
+            letter-spacing: 0.3px;
         }
 
         .car-sticker-icon {
             display: inline-block;
-            font-size: 16px;
+            font-size: 17px;
             line-height: 1;
-            animation: carStickerBounce 0.42s infinite alternate ease-in-out;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+            animation: carStickerSlowCruise 1.4s infinite alternate ease-in-out;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
             flex-shrink: 0;
         }
 
-        @keyframes carStickerBounce {
-            0% { transform: translateY(0px) rotate(-2deg); }
-            100% { transform: translateY(-2.5px) rotate(3deg); }
+        @keyframes carStickerSlowCruise {
+            0% { transform: translateX(-2px) translateY(0px) rotate(-2deg); }
+            100% { transform: translateX(3px) translateY(-1.5px) rotate(2deg); }
         }
 
         /* ==================== HEADER & NAVIGATION ==================== */
@@ -975,15 +980,15 @@
                     <div>
                         <div class="brand-title">
                             <span class="car-sticker-stage">
-                                <span class="car-sticker-text" id="sticker-site-title">آکادمی فغوشاین آلمان</span>
+                                <span class="car-sticker-text" id="sticker-site-title">DEUTSCHE FÜHRERSCHEIN AKADEMIE</span>
                                 <span class="car-sticker-icon" aria-hidden="true">🚗</span>
                             </span>
                         </div>
                         <p class="brand-sub">
                             <span data-i18n="site_sub">Führerschein • ساخته شده با زحمت توسط</span>
-                            <span class="car-sticker-stage" style="padding:1px 7px;">
+                            <span class="car-sticker-stage" style="padding:2px 8px;">
                                 <span class="car-sticker-text king-gold" id="sticker-king-asad">KING ASAD 👑</span>
-                                <span class="car-sticker-icon" style="font-size:13px;" aria-hidden="true">🚙</span>
+                                <span class="car-sticker-icon" style="font-size:14px;" aria-hidden="true">🚗</span>
                             </span>
                         </p>
                     </div>
@@ -1051,7 +1056,7 @@
                 <div class="hero-box">
                     <div class="hero-pill">
                         <span>👑</span>
-                        <span data-i18n="hero_pill">آکادمی فغوشاین آلمان - KING ASAD • زبان پیش‌فرض: دری عامیانه</span>
+                        <span data-i18n="hero_pill">DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD • زبان پیش‌فرض: دری عامیانه</span>
                     </div>
                     <h2 class="hero-title" data-i18n="hero_title">
                         تمام درس‌های فغوشاین آلمان را ساده یاد بگیر تا در تمام امتحانات رانندگی کامیاب شوی!
@@ -1401,7 +1406,10 @@
                             </div>
                         </div>
                         <div class="hero-pill"><span data-i18n="ab_role">سازنده و زحمت‌کش این سایت و اپلیکیشن عمومی</span></div>
-                        <h2 style="margin:0 0 8px 0; font-size:32px; font-weight:900; color:#facc15;">KING ASAD 👑</h2>
+                        <div class="car-sticker-stage" style="margin:0 auto 10px auto; padding:4px 12px;">
+                            <span class="car-sticker-text king-gold" id="about-king-sticker" style="font-size:24px; font-weight:900;">KING ASAD 👑</span>
+                            <span class="car-sticker-icon" style="font-size:20px;" aria-hidden="true">🚗</span>
+                        </div>
                         <p style="margin:0 auto 14px auto; max-width:740px; font-size:15px;" data-i18n="ab_bio">
                             این سایت و اپلیکیشن عمومی توسط KING ASAD با زحمت و تلاش زیاد ساخته شده تا همه بتوانند قوانین، تابلوها، ویدیوهای کوتاه یوتیوب، درس‌های رانندگی و سوالات تیوری را به زبان دری عامیانه، پشتو، آلمانی و انگلیسی بخوانند و در امتحانات رانندگی کامیاب شوند.
                         </p>
@@ -1452,7 +1460,7 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <div>
-                <p style="margin:0; font-weight:900; color:#ffffff; font-size:15px;" data-i18n="ft_brand">آکادمی فغوشاین آلمان - KING ASAD</p>
+                <p style="margin:0; font-weight:900; color:#ffffff; font-size:15px; direction:ltr; text-align:start;" data-i18n="ft_brand">DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD</p>
                 <p style="margin:4px 0 0 0; font-size:12px; color:#94a3b8;" data-i18n="ft_note">دری عامیانه • پشتو • Deutsch • English</p>
             </div>
             <div class="footer-king-box">
@@ -1499,7 +1507,7 @@
                 fa: {
                     dir: "rtl",
                     langTag: "fa-AF",
-                    sticker_title: "آکادمی فغوشاین آلمان",
+                    sticker_title: "DEUTSCHE FÜHRERSCHEIN AKADEMIE",
                     sticker_king: "KING ASAD 👑",
                     site_sub: "Führerschein • ساخته شده با زحمت توسط",
                     lang_label: "زبان:",
@@ -1516,7 +1524,7 @@
                     mob_qb: "سوالات",
                     mob_exam: "امتحان ۳۰",
                     mob_topics: "درس‌ها",
-                    hero_pill: "آکادمی فغوشاین آلمان - KING ASAD • زبان پیش‌فرض: دری عامیانه",
+                    hero_pill: "DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD • زبان پیش‌فرض: دری عامیانه",
                     hero_title: "تمام درس‌های فغوشاین آلمان را ساده یاد بگیر تا در تمام امتحانات رانندگی کامیاب شوی!",
                     hero_desc: "اپلیکیشن و وب‌سایت عمومی رایگان برای همه: ویدیوهای کوتاه یوتیوب مرتبط به سوالات مهم همراه با ترجمه صوتی و متنی به دری عامیانه، پشتو، آلمانی یا انگلیسی؛ بانک سوالات با حالت ۲ گزینه‌ای و امتیازدهی در پایان؛ امتحان تیوری ۳۰ سوالی با کارنامه کامل جواب‌های درست و غلط؛ و تمام درس‌ها، سرعت‌ها، سرک‌ها، اشاره‌ها، توقف، سبقت، موتر، بایسکیل، موترسایکل و تابلوها.",
                     btn_go_videos: "ویدیوهای کوتاه یوتیوب",
@@ -1635,13 +1643,13 @@
                     inst_android: "📱 اندروید (Chrome): روی منوی سه‌نقطه (⋮) بزنید و «Add to Home screen / نصب برنامه» را انتخاب کنید.",
                     inst_ios: "🍏 آیفون (Safari): روی دکمه Share بزنید و «Add to Home Screen» را انتخاب کنید.",
                     inst_ok: "فهمیدم",
-                    ft_brand: "آکادمی فغوشاین آلمان - KING ASAD",
+                    ft_brand: "DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD",
                     ft_note: "دری عامیانه • پشتو • Deutsch • English"
                 },
                 ps: {
                     dir: "rtl",
                     langTag: "ps",
-                    sticker_title: "د جرمني فغوشاین اکاډمۍ",
+                    sticker_title: "DEUTSCHE FÜHRERSCHEIN AKADEMIE",
                     sticker_king: "KING ASAD 👑",
                     site_sub: "Führerschein • په زحمت جوړه شوې د:",
                     lang_label: "ژبه:",
@@ -1777,13 +1785,13 @@
                     inst_android: "📱 انډرویډ (Chrome): د درې نقطو (⋮) منیو کې «Add to Home screen / نصب برنامه» وټاکئ.",
                     inst_ios: "🍏 آیفون (Safari): د Share تڼۍ کېکاږئ او «Add to Home Screen» وټاکئ.",
                     inst_ok: "پوه شوم",
-                    ft_brand: "د جرمني فغوشاین اکاډمۍ - KING ASAD",
+                    ft_brand: "DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD",
                     ft_note: "دري عامیانه • پښتو • Deutsch • English"
                 },
                 de: {
                     dir: "ltr",
                     langTag: "de-DE",
-                    sticker_title: "Führerschein Akademie DE",
+                    sticker_title: "DEUTSCHE FÜHRERSCHEIN AKADEMIE",
                     sticker_king: "KING ASAD 👑",
                     site_sub: "Führerschein • Mit viel Mühe erstellt von",
                     lang_label: "Sprache:",
@@ -1919,13 +1927,13 @@
                     inst_android: "📱 Android (Chrome): Im Menü (⋮) „Zum Startbildschirm hinzufügen / App installieren“ wählen.",
                     inst_ios: "🍏 iPhone (Safari): Auf Teilen tippen und „Zum Home-Bildschirm“ wählen.",
                     inst_ok: "Verstanden",
-                    ft_brand: "Führerschein Akademie Deutschland - KING ASAD",
+                    ft_brand: "DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD",
                     ft_note: "Dari • Paschtu • Deutsch • English"
                 },
                 en: {
                     dir: "ltr",
                     langTag: "en",
-                    sticker_title: "German Driving Academy",
+                    sticker_title: "DEUTSCHE FÜHRERSCHEIN AKADEMIE",
                     sticker_king: "KING ASAD 👑",
                     site_sub: "Führerschein • Crafted with hard work by",
                     lang_label: "Language:",
@@ -2061,7 +2069,7 @@
                     inst_android: "📱 Android (Chrome): Tap menu (⋮) and select 'Add to Home screen / Install app'.",
                     inst_ios: "🍏 iPhone (Safari): Tap Share and select 'Add to Home Screen'.",
                     inst_ok: "Got It",
-                    ft_brand: "German Driving Academy - KING ASAD",
+                    ft_brand: "DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD",
                     ft_note: "Dari Colloquial • Pashto • Deutsch • English"
                 }
             };
@@ -3060,62 +3068,81 @@
             };
 
             var stickerAnim = {
-                titleText: "آکادمی فغوشاین آلمان",
-                titlePos: 0,
-                titleErasing: false,
+                titleText: "DEUTSCHE FÜHRERSCHEIN AKADEMIE",
+                titlePos: Array.from("DEUTSCHE FÜHRERSCHEIN AKADEMIE").length,
+                titleErasing: true,
+                titlePauseTicks: 8,
                 kingText: "KING ASAD 👑",
-                kingPos: 0,
-                kingErasing: false
+                kingPos: Array.from("KING ASAD 👑").length,
+                kingErasing: true,
+                kingPauseTicks: 8
             };
 
+            // Very slow character-by-character erase and re-type loop driven by the car sticker (🚗)
             function startCarStickerLoop() {
                 setInterval(function () {
                     var titleEl = document.getElementById("sticker-site-title");
                     if (titleEl) {
                         var tChars = Array.from(stickerAnim.titleText);
-                        if (!stickerAnim.titleErasing) {
-                            stickerAnim.titlePos++;
+                        if (stickerAnim.titlePauseTicks > 0) {
+                            stickerAnim.titlePauseTicks--;
+                        } else if (stickerAnim.titleErasing) {
+                            stickerAnim.titlePos = Math.max(0, stickerAnim.titlePos - 1);
+                            titleEl.textContent = tChars.slice(0, stickerAnim.titlePos).join("") || "\u00A0";
+                            if (stickerAnim.titlePos === 0) {
+                                stickerAnim.titleErasing = false;
+                                stickerAnim.titlePauseTicks = 6;
+                            }
+                        } else {
+                            stickerAnim.titlePos = Math.min(tChars.length, stickerAnim.titlePos + 1);
                             titleEl.textContent = tChars.slice(0, stickerAnim.titlePos).join("");
                             if (stickerAnim.titlePos >= tChars.length) {
                                 stickerAnim.titleErasing = true;
-                            }
-                        } else {
-                            stickerAnim.titlePos--;
-                            titleEl.textContent = tChars.slice(0, Math.max(0, stickerAnim.titlePos)).join("");
-                            if (stickerAnim.titlePos <= 0) {
-                                stickerAnim.titleErasing = false;
+                                stickerAnim.titlePauseTicks = 10;
                             }
                         }
                     }
 
-                    var kingEl = document.getElementById("sticker-king-asad");
-                    if (kingEl) {
-                        var kChars = Array.from(stickerAnim.kingText);
-                        if (!stickerAnim.kingErasing) {
-                            stickerAnim.kingPos++;
-                            kingEl.textContent = kChars.slice(0, stickerAnim.kingPos).join("");
-                            if (stickerAnim.kingPos >= kChars.length) {
-                                stickerAnim.kingErasing = true;
-                            }
-                        } else {
-                            stickerAnim.kingPos--;
-                            kingEl.textContent = kChars.slice(0, Math.max(0, stickerAnim.kingPos)).join("");
-                            if (stickerAnim.kingPos <= 0) {
-                                stickerAnim.kingErasing = false;
-                            }
+                    var kingEls = [
+                        document.getElementById("sticker-king-asad"),
+                        document.getElementById("about-king-sticker")
+                    ];
+                    var kChars = Array.from(stickerAnim.kingText);
+                    if (stickerAnim.kingPauseTicks > 0) {
+                        stickerAnim.kingPauseTicks--;
+                    } else if (stickerAnim.kingErasing) {
+                        stickerAnim.kingPos = Math.max(0, stickerAnim.kingPos - 1);
+                        if (stickerAnim.kingPos === 0) {
+                            stickerAnim.kingErasing = false;
+                            stickerAnim.kingPauseTicks = 6;
+                        }
+                    } else {
+                        stickerAnim.kingPos = Math.min(kChars.length, stickerAnim.kingPos + 1);
+                        if (stickerAnim.kingPos >= kChars.length) {
+                            stickerAnim.kingErasing = true;
+                            stickerAnim.kingPauseTicks = 10;
                         }
                     }
-                }, 130);
+
+                    var currentKingText = kChars.slice(0, stickerAnim.kingPos).join("") || "\u00A0";
+                    for (var i = 0; i < kingEls.length; i++) {
+                        if (kingEls[i]) kingEls[i].textContent = currentKingText;
+                    }
+                }, 280);
             }
 
             // ==================== 8. INLINE SERVICE WORKER & PWA INSTALL ====================
             function registerInlineServiceWorker() {
                 try {
-                    if ("serviceWorker" in navigator && window.isSecureContext) {
-                        var swCode = "self.addEventListener('install', function(e){ self.skipWaiting(); }); self.addEventListener('activate', function(e){ e.waitUntil(self.clients.claim()); });";
+                    if ("serviceWorker" in navigator) {
+                        var swCode = [
+                            "self.addEventListener('install', function(e) { self.skipWaiting(); });",
+                            "self.addEventListener('activate', function(e) { e.waitUntil(self.clients.claim()); });",
+                            "self.addEventListener('fetch', function(e) { if (e.request.mode === 'navigate') { e.respondWith(fetch(e.request).catch(function() { return caches.match(e.request); })); } });"
+                        ].join("");
                         var blob = new Blob([swCode], { type: "application/javascript" });
                         var swUrl = URL.createObjectURL(blob);
-                        navigator.serviceWorker.register(swUrl).catch(function () {});
+                        navigator.serviceWorker.register(swUrl, { scope: "./" }).catch(function () {});
                     }
                 } catch (e) {
                     // Ignore SW errors in restricted preview frames
@@ -3129,18 +3156,22 @@
                 document.documentElement.lang = UI[newLang].langTag;
                 document.documentElement.dir = UI[newLang].dir;
 
-                stickerAnim.titleText = UI[newLang].sticker_title;
+                stickerAnim.titleText = "DEUTSCHE FÜHRERSCHEIN AKADEMIE";
                 stickerAnim.titlePos = Array.from(stickerAnim.titleText).length;
-                stickerAnim.titleErasing = false;
+                stickerAnim.titleErasing = true;
+                stickerAnim.titlePauseTicks = 6;
 
-                stickerAnim.kingText = UI[newLang].sticker_king;
+                stickerAnim.kingText = "KING ASAD 👑";
                 stickerAnim.kingPos = Array.from(stickerAnim.kingText).length;
-                stickerAnim.kingErasing = false;
+                stickerAnim.kingErasing = true;
+                stickerAnim.kingPauseTicks = 6;
 
                 var tEl = document.getElementById("sticker-site-title");
                 if (tEl) tEl.textContent = stickerAnim.titleText;
                 var kEl = document.getElementById("sticker-king-asad");
                 if (kEl) kEl.textContent = stickerAnim.kingText;
+                var akEl = document.getElementById("about-king-sticker");
+                if (akEl) akEl.textContent = stickerAnim.kingText;
 
                 ["fa", "ps", "de", "en"].forEach(function (code) {
                     var topBtn = document.getElementById("lang-btn-" + code);

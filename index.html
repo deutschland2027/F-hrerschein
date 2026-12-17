@@ -2,21 +2,27 @@
 <html lang="fa-AF" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="FÜHRERSCHEN AKADEME">
-    <title>FÜHRERSCHEN AKADEME</title>
-    <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22F%C3%9CHRERSCHEN%20AKADEME%22%2C%22short_name%22%3A%22F%C3%BChrerAkademe%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520100%2520100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%25230f172a%27%2F%253E%253Ctext%2520x%3D%2750%27%2520y%3D%2764%27%2520font-size%3D%2752%27%2520text-anchor%3D%27middle%27%253E%25F0%259F%259A%2597%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%3A%22any%22%2C%22type%3A%27image%2Fsvg%2Bxml%27%2C%22purpose%3A%27any%20maskable%27%7D%5D%7D">
+    <meta name="apple-mobile-web-app-title" content="Führerschein">
+    <meta name="application-name" content="FÜHRERSCHEN AKADEME">
+    <meta name="description" content="FÜHRERSCHEN AKADEME by KING ASAD — German driving theory PWA in Dari, Pashto, and German.">
+    <title>FÜHRERSCHEN AKADEME — KING ASAD</title>
+    <!-- Manifest link dynamically populated via Blob/Data URL for standalone home-screen installation -->
+    <link id="dynamic-pwa-manifest" rel="manifest" href="">
+    <link id="apple-touch-icon-link" rel="apple-touch-icon" href="">
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         /* ==================== DESIGN TOKENS & BASE STYLES ==================== */
         :root {
             --bg-page: #f1f5f9;
             --bg-surface: #ffffff;
             --bg-subtle: #f8fafc;
-            --bg-dark: #0f172a;
-            --bg-dark-2: #1e293b;
+            --bg-dark: #0b1220;
+            --bg-header: #0f172a;
             --text-main: #0f172a;
             --text-muted: #475569;
             --text-light: #f8fafc;
@@ -36,11 +42,11 @@
             --radius-sm: 10px;
             --radius-md: 16px;
             --radius-lg: 24px;
-            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-            --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
-            --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.16);
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.10);
+            --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.18);
             --font-rtl: "Tahoma", "Noto Naskh Arabic", "Segoe UI", Arial, sans-serif;
-            --font-ltr: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-ltr: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         *, *::before, *::after {
@@ -62,7 +68,7 @@
             font-family: var(--font-rtl);
             line-height: 1.65;
             overflow-x: hidden;
-            padding-bottom: 78px;
+            padding-bottom: 82px;
         }
 
         @media (min-width: 768px) {
@@ -85,7 +91,7 @@
             font-family: var(--font-ltr);
         }
 
-        .container {
+        .app-container {
             width: 100%;
             max-width: 1260px;
             margin-left: auto;
@@ -95,7 +101,7 @@
         }
 
         @media (min-width: 768px) {
-            .container {
+            .app-container {
                 padding-left: 24px;
                 padding-right: 24px;
             }
@@ -112,6 +118,7 @@
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
             flex-shrink: 0;
             background: #0f172a;
+            contain: layout;
         }
 
         .flag-layer {
@@ -205,7 +212,7 @@
             gap: 8px;
             padding: 3px 10px;
             border-radius: 11px;
-            background: rgba(30, 41, 59, 0.82);
+            background: rgba(30, 41, 59, 0.85);
             border: 1px solid rgba(250, 204, 21, 0.45);
             max-width: 100%;
             direction: ltr;
@@ -267,12 +274,12 @@
             100% { transform: translateX(3px) translateY(-1.5px) rotate(2deg); }
         }
 
-        /* ==================== MOBILE INSTALL GATE OVERLAY ==================== */
+        /* ==================== MOBILE HOME-SCREEN INSTALL GATE OVERLAY ==================== */
         .mobile-install-gate {
             position: fixed;
             inset: 0;
             z-index: 100;
-            background: linear-gradient(150deg, #020617 0%, #0f172a 55%, #172554 100%);
+            background: linear-gradient(155deg, #0b1220 0%, #0f172a 55%, #172554 100%);
             color: #ffffff;
             display: flex;
             align-items: center;
@@ -283,16 +290,16 @@
 
         .gate-card {
             width: 100%;
-            max-width: 440px;
-            background: rgba(15, 23, 42, 0.94);
-            border: 1px solid rgba(250, 204, 21, 0.45);
+            max-width: 450px;
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(250, 204, 21, 0.5);
             border-radius: 24px;
             padding: 24px 20px;
-            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.6);
             text-align: center;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 15px;
         }
 
         .gate-badge {
@@ -304,20 +311,26 @@
             padding: 5px 12px;
             border-radius: 999px;
             background: rgba(250, 204, 21, 0.16);
-            border: 1px solid rgba(250, 204, 21, 0.4);
+            border: 1px solid rgba(250, 204, 21, 0.45);
             color: #fde047;
             font-size: 11px;
             font-weight: 800;
         }
 
         .gate-status-box {
-            background: rgba(30, 41, 59, 0.85);
+            background: rgba(30, 41, 59, 0.9);
             border: 1px solid #334155;
             border-radius: 14px;
-            padding: 10px 14px;
+            padding: 11px 14px;
             font-size: 12px;
             font-weight: 800;
             color: #e2e8f0;
+        }
+
+        .gate-status-box.is-installed {
+            background: rgba(20, 83, 45, 0.55);
+            border-color: #22c55e;
+            color: #bbf7d0;
         }
 
         /* ==================== HEADER & NAVIGATION ==================== */
@@ -389,7 +402,7 @@
         }
 
         .install-pill-btn {
-            border: 1px solid rgba(250, 204, 21, 0.55);
+            border: 1px solid rgba(250, 204, 21, 0.6);
             background: var(--gold-bright);
             color: #0f172a;
             padding: 8px 13px;
@@ -402,6 +415,10 @@
             align-items: center;
             gap: 6px;
             transition: all 0.2s ease;
+        }
+
+        .install-pill-btn:hover {
+            background: #fde047;
         }
 
         .install-pill-btn.installed {
@@ -578,11 +595,11 @@
         }
 
         .hero-box {
-            background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #0b1220 0%, #172554 55%, #1d4ed8 100%);
             color: #ffffff;
             border-radius: var(--radius-lg);
             padding: 24px;
-            border: 1px solid rgba(250, 204, 21, 0.4);
+            border: 1px solid rgba(250, 204, 21, 0.45);
             box-shadow: var(--shadow-lg);
         }
 
@@ -1045,8 +1062,8 @@
 </head>
 <body>
 
-    <!-- ==================== MOBILE INSTALL GATE SCREEN ==================== -->
-    <div id="mobile-install-gate" class="mobile-install-gate hidden" role="dialog" aria-modal="true">
+    <!-- ==================== MOBILE HOME-SCREEN INSTALL GATE OVERLAY ==================== -->
+    <div id="mobile-install-gate" class="mobile-install-gate hidden" role="dialog" aria-modal="true" aria-labelledby="gate-heading">
         <div class="gate-card">
             <div class="gate-badge">
                 <span>📲</span>
@@ -1078,24 +1095,24 @@
                 </span>
             </div>
 
-            <h2 style="margin:0; font-size:21px; font-weight:900; line-height:1.35;" data-i18n="gate_title">
-                اپلیکیشن فغوشاین را نصب کنید یا مستقیم وارد شوید
+            <h2 id="gate-heading" style="margin:0; font-size:20px; font-weight:900; line-height:1.35;" data-i18n="gate_title">
+                اپلیکیشن فغوشاین را روی صفحه گوشی نصب کنید
             </h2>
 
             <p style="margin:0; font-size:13px; color:#cbd5e1;" data-i18n="gate_desc">
-                با زدن دکمه نصب اپلیکیشن، برنامه روی دستگاه شما فعال و ذخیره می‌شود؛ یا می‌توانید همین‌اکنون باز کردن برنامه را بزنید.
+                با زدن دکمه نصب، آیکون برنامه روی صفحه گوشی شما اضافه می‌شود تا هر بار بدون نیاز به لینک مستقیم از صفحه گوشی باز شود.
             </p>
 
             <div id="gate-install-status" class="gate-status-box" data-i18n="gate_status_ready">
-                وضعیت نصب: آماده نصب روی دستگاه
+                وضعیت نصب: آماده نصب روی صفحه گوشی
             </div>
 
             <div style="display:flex; flex-direction:column; gap:10px;">
                 <button type="button" class="btn btn-gold" id="btn-gate-install" style="padding:13px 18px; font-size:15px; width:100%;">
-                    📲 <span data-i18n="btn_gate_install">نصب اپلیکیشن</span>
+                    📲 <span data-i18n="btn_gate_install">نصب اپلیکیشن روی صفحه گوشی</span>
                 </button>
-                <button type="button" class="btn btn-primary" id="btn-gate-open" style="padding:12px 18px; font-size:14px; width:100%;">
-                    ▶ <span data-i18n="btn_gate_open">باز کردن برنامه / ادامه</span>
+                <button type="button" class="btn btn-primary" id="btn-gate-confirm-open" style="padding:12px 18px; font-size:14px; width:100%;">
+                    ✅ <span data-i18n="btn_gate_confirm_open">تایید نصب و ورود به اپلیکیشن</span>
                 </button>
             </div>
 
@@ -1108,7 +1125,7 @@
 
     <!-- ==================== HEADER & LANGUAGE SELECTOR ==================== -->
     <header class="site-header">
-        <div class="container">
+        <div class="app-container">
             <div class="header-top">
                 <!-- Animated German <-> Afghanistan Flag Logo + Layout-Locked Car Sticker Title -->
                 <div class="brand-wrap" id="brand-home-btn">
@@ -1154,7 +1171,7 @@
 
                 <div class="header-actions">
                     <button type="button" class="install-pill-btn" id="btn-header-install">
-                        📲 <span id="header-install-label" data-i18n="btn_install">نصب اپلیکیشن</span>
+                        📲 <span id="header-install-label" data-i18n="btn_install">نصب اپلیکیشن روی صفحه گوشی</span>
                     </button>
 
                     <!-- Multi-Language Switcher (Default: Dari Afghanistan Colloquial) -->
@@ -1206,7 +1223,7 @@
 
     <!-- ==================== MAIN VIEWPORT ==================== -->
     <main class="main-content">
-        <div class="container">
+        <div class="app-container">
 
             <!-- 1. HOME SECTION -->
             <section id="sec-home" class="page-sec section-stack">
@@ -1215,9 +1232,9 @@
                         <span>👑</span>
                         <span data-i18n="hero_pill">FÜHRERSCHEN AKADEME • ساخته شده توسط KING ASAD • زبان پیش‌فرض: دری عامیانه</span>
                     </div>
-                    <h2 class="hero-title" data-i18n="hero_title">
+                    <h1 class="hero-title" data-i18n="hero_title">
                         تمام درس‌های فغوشاین آلمان را ساده یاد بگیر تا در تمام امتحانات رانندگی کامیاب شوی!
-                    </h2>
+                    </h1>
                     <p class="hero-desc" data-i18n="hero_desc">
                         اپلیکیشن و وب‌سایت عمومی رایگان برای همه: ویدیوهای کوتاه یوتیوب مرتبط به سوالات مهم همراه با ترجمه صوتی و متنی به دری عامیانه، پشتو یا آلمانی؛ بانک سوالات با حالت ۲ گزینه‌ای و امتیازدهی در پایان؛ امتحان تیوری ۳۰ سوالی با کارنامه کامل جواب‌های درست و غلط؛ و تمام درس‌ها، سرعت‌ها، سرک‌ها، اشاره‌ها، توقف، سبقت، موتر، بایسکیل، موترسایکل و تابلوها.
                     </p>
@@ -1596,7 +1613,7 @@
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="site-footer">
-        <div class="container footer-inner">
+        <div class="app-container footer-inner">
             <div>
                 <p style="margin:0; font-weight:900; color:#ffffff; font-size:15px; direction:ltr; text-align:start;" data-i18n="ft_brand">FÜHRERSCHEN AKADEME</p>
                 <p style="margin:4px 0 0 0; font-size:12px; color:#94a3b8;" data-i18n="ft_note">دری عامیانه • پښتو • Deutsch</p>
@@ -1604,7 +1621,7 @@
 
             <div class="footer-right-group">
                 <button type="button" class="install-pill-btn" id="btn-footer-install">
-                    📲 <span id="footer-install-label" data-i18n="btn_install">نصب اپلیکیشن</span>
+                    📲 <span id="footer-install-label" data-i18n="btn_install">نصب اپلیکیشن روی صفحه گوشی</span>
                 </button>
 
                 <div class="footer-king-box">
@@ -1622,6 +1639,12 @@
         (function () {
             "use strict";
 
+            var INSTALLED_KEY = "fa_king_asad_installed";
+            var PASSED_KEY = "ka_academy_passed";
+
+            /**
+             * Safely read from localStorage.
+             */
             function safeGet(key, fallback) {
                 try {
                     var val = window.localStorage.getItem(key);
@@ -1631,6 +1654,9 @@
                 }
             }
 
+            /**
+             * Safely write to localStorage.
+             */
             function safeSet(key, val) {
                 try {
                     window.localStorage.setItem(key, JSON.stringify(val));
@@ -1639,12 +1665,146 @@
                 }
             }
 
+            /**
+             * Escape HTML entities safely.
+             */
             function escapeHtml(str) {
                 return String(str || "")
                     .replace(/&/g, "&amp;")
                     .replace(/</g, "&lt;")
                     .replace(/>/g, "&gt;")
                     .replace(/"/g, "&quot;");
+            }
+
+            /**
+             * Generate crisp 192x192 and 512x512 PWA icon data URLs from an offscreen canvas.
+             */
+            function generatePwaIconDataUrl(size) {
+                try {
+                    var canvas = document.createElement("canvas");
+                    canvas.width = size;
+                    canvas.height = size;
+                    var ctx = canvas.getContext("2d");
+                    if (!ctx) return "";
+
+                    // Background rounded tile
+                    var pad = Math.round(size * 0.04);
+                    var r = Math.round(size * 0.22);
+                    ctx.fillStyle = "#0b1220";
+                    ctx.beginPath();
+                    ctx.roundRect(pad, pad, size - pad * 2, size - pad * 2, r);
+                    ctx.fill();
+
+                    // Gold border accent
+                    ctx.strokeStyle = "#facc15";
+                    ctx.lineWidth = Math.max(4, Math.round(size * 0.025));
+                    ctx.stroke();
+
+                    // German & Afghan color stripes inside badge
+                    var innerX = Math.round(size * 0.18);
+                    var innerY = Math.round(size * 0.20);
+                    var innerW = size - innerX * 2;
+                    var innerH = Math.round(size * 0.34);
+                    var stripeH = innerH / 3;
+
+                    ctx.fillStyle = "#111827";
+                    ctx.fillRect(innerX, innerY, innerW, stripeH);
+                    ctx.fillStyle = "#dc2626";
+                    ctx.fillRect(innerX, innerY + stripeH, innerW, stripeH);
+                    ctx.fillStyle = "#facc15";
+                    ctx.fillRect(innerX, innerY + stripeH * 2, innerW, stripeH);
+
+                    // Center label ("FA" + Crown/Car symbol)
+                    ctx.fillStyle = "#ffffff";
+                    ctx.font = "900 " + Math.round(size * 0.20) + "px Arial, sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.fillText("FA", size / 2, Math.round(size * 0.72));
+
+                    return canvas.toDataURL("image/png");
+                } catch (e) {
+                    return "";
+                }
+            }
+
+            /**
+             * Dynamically inject Web App Manifest via Blob/Data URL with 192x192 & 512x512 icons.
+             */
+            function injectDynamicManifest() {
+                try {
+                    var icon192 = generatePwaIconDataUrl(192);
+                    var icon512 = generatePwaIconDataUrl(512);
+                    var icons = [];
+
+                    if (icon192) {
+                        icons.push({
+                            src: icon192,
+                            sizes: "192x192",
+                            type: "image/png",
+                            purpose: "any maskable"
+                        });
+                    }
+                    if (icon512) {
+                        icons.push({
+                            src: icon512,
+                            sizes: "512x512",
+                            type: "image/png",
+                            purpose: "any maskable"
+                        });
+                    }
+
+                    var manifestObj = {
+                        id: "führerschen-akademe-king-asad",
+                        name: "FÜHRERSCHEN AKADEME",
+                        short_name: "Führerschein",
+                        start_url: "./",
+                        scope: "./",
+                        display: "standalone",
+                        background_color: "#0b1220",
+                        theme_color: "#0f172a",
+                        icons: icons
+                    };
+
+                    var manifestJson = JSON.stringify(manifestObj);
+                    var blob = new Blob([manifestJson], { type: "application/manifest+json" });
+                    var manifestUrl = URL.createObjectURL(blob);
+
+                    var linkEl = document.getElementById("dynamic-pwa-manifest");
+                    if (linkEl) {
+                        linkEl.setAttribute("href", manifestUrl);
+                    }
+
+                    var appleIconEl = document.getElementById("apple-touch-icon-link");
+                    if (appleIconEl && icon192) {
+                        appleIconEl.setAttribute("href", icon192);
+                    }
+                } catch (e) {
+                    // Ignore manifest generation error in restricted context
+                }
+            }
+
+            /**
+             * Register a Service Worker via Blob URL for standalone PWA support.
+             */
+            function registerBlobServiceWorker() {
+                try {
+                    if ("serviceWorker" in navigator) {
+                        var swScript = [
+                            "self.addEventListener('install', function(event) { self.skipWaiting(); });",
+                            "self.addEventListener('activate', function(event) { event.waitUntil(self.clients.claim()); });",
+                            "self.addEventListener('fetch', function(event) {",
+                            "  if (event.request.mode === 'navigate') {",
+                            "    event.respondWith(fetch(event.request).catch(function() { return caches.match(event.request); }));",
+                            "  }",
+                            "});"
+                        ].join("\n");
+                        var blob = new Blob([swScript], { type: "application/javascript" });
+                        var swUrl = URL.createObjectURL(blob);
+                        navigator.serviceWorker.register(swUrl, { scope: "./" }).catch(function () {});
+                    }
+                } catch (e) {
+                    // Ignore SW registration error in preview sandbox
+                }
             }
 
             // ==================== 1. FULL 3-LANGUAGE DICTIONARY (DARI COLLOQUIAL DEFAULT) ====================
@@ -1656,15 +1816,15 @@
                     sticker_king: "KING ASAD 👑",
                     site_sub: "فغوشاین آلمان • ساخته شده با زحمت توسط",
                     lang_label: "زبان:",
-                    btn_install: "نصب اپلیکیشن",
-                    btn_installed: "نصب‌شده ✓",
+                    btn_install: "نصب اپلیکیشن روی صفحه گوشی",
+                    btn_installed: "نصب‌شده روی صفحه گوشی ✓",
                     gate_pill: "FÜHRERSCHEN AKADEME • KING ASAD",
-                    gate_title: "اپلیکیشن فغوشاین را نصب کنید یا مستقیم وارد شوید",
-                    gate_desc: "با زدن دکمه نصب اپلیکیشن، برنامه روی دستگاه شما فعال و ذخیره می‌شود؛ یا می‌توانید همین‌اکنون باز کردن برنامه را بزنید.",
-                    gate_status_ready: "وضعیت نصب: آماده نصب روی دستگاه",
-                    gate_status_done: "وضعیت نصب: اپلیکیشن روی این دستگاه فعال و نصب شده است ✓",
-                    btn_gate_install: "نصب اپلیکیشن",
-                    btn_gate_open: "باز کردن برنامه / ادامه",
+                    gate_title: "اپلیکیشن فغوشاین را روی صفحه گوشی نصب کنید",
+                    gate_desc: "با زدن دکمه نصب، آیکون برنامه روی صفحه گوشی شما اضافه می‌شود تا هر بار بدون نیاز به لینک مستقیم از صفحه گوشی باز شود.",
+                    gate_status_ready: "وضعیت نصب: آماده نصب روی صفحه گوشی",
+                    gate_status_done: "آیکون اپلیکیشن روی صفحه گوشی اضافه شد ✓",
+                    btn_gate_install: "نصب اپلیکیشن روی صفحه گوشی",
+                    btn_gate_confirm_open: "تایید نصب و ورود به اپلیکیشن",
                     nav_home: "خانه",
                     nav_videos: "ویدیوهای کوتاه یوتیوب",
                     nav_questions: "بانک سوالات (۲ گزینه‌ای)",
@@ -1801,15 +1961,15 @@
                     sticker_king: "KING ASAD 👑",
                     site_sub: "د جرمني فغوشاین • په زحمت جوړه شوې د:",
                     lang_label: "ژبه:",
-                    btn_install: "اپلیکیشن نصبول",
-                    btn_installed: "نصب شوی ✓",
+                    btn_install: "د تلیفون سکرین ته اپلیکیشن نصبول",
+                    btn_installed: "د تلیفون سکرین ته نصب شو ✓",
                     gate_pill: "FÜHRERSCHEN AKADEME • KING ASAD",
-                    gate_title: "د فغوشاین اپلیکیشن نصب کړئ یا مستقیم ننوځئ",
-                    gate_desc: "د اپلیکیشن نصبولو تڼۍ کېکاږئ ترڅو پر وسیله فعال او خوندي شي؛ یا همدا اوس برنامه پرانیزئ.",
-                    gate_status_ready: "د نصب حالت: پر وسیله نصبولو ته چمتو",
-                    gate_status_done: "د نصب حالت: اپلیکیشن پر دې وسیله نصب او فعال شوی دی ✓",
-                    btn_gate_install: "اپلیکیشن نصبول",
-                    btn_gate_open: "برنامه پرانیزئ / دوام",
+                    gate_title: "د فغوشاین اپلیکیشن د تلیفون سکرین ته نصب کړئ",
+                    gate_desc: "د نصب تڼۍ کېکاږئ ترڅو د اپلیکیشن آیکون د تلیفون سکرین ته اضافه شي او بې له لینک څخه مستقیم پرانیستل شي.",
+                    gate_status_ready: "د نصب حالت: د تلیفون سکرین ته نصبولو ته چمتو",
+                    gate_status_done: "د اپلیکیشن آیکون د تلیفون سکرین ته اضافه شو ✓",
+                    btn_gate_install: "د تلیفون سکرین ته اپلیکیشن نصبول",
+                    btn_gate_confirm_open: "نصب تایید او اپلیکیشن ته ننوتل",
                     nav_home: "کورپاڼه",
                     nav_videos: "د یوټیوب لنډې ویډیوګانې",
                     nav_questions: "د پوښتنو بانک (۲ ځوابیز)",
@@ -1946,15 +2106,15 @@
                     sticker_king: "KING ASAD 👑",
                     site_sub: "Führerschein • Mit viel Mühe erstellt von",
                     lang_label: "Sprache:",
-                    btn_install: "App installieren",
-                    btn_installed: "Installiert ✓",
+                    btn_install: "App auf Startbildschirm installieren",
+                    btn_installed: "Auf Startbildschirm installiert ✓",
                     gate_pill: "FÜHRERSCHEN AKADEME • KING ASAD",
-                    gate_title: "App installieren oder direkt fortfahren",
-                    gate_desc: "Mit „App installieren“ wird die App auf dem Gerät aktiviert und gespeichert — oder direkt öffnen.",
-                    gate_status_ready: "Installationsstatus: Bereit zur Installation",
-                    gate_status_done: "Installationsstatus: Auf diesem Gerät installiert und aktiviert ✓",
-                    btn_gate_install: "App installieren",
-                    btn_gate_open: "App öffnen / Weiter",
+                    gate_title: "App auf den Startbildschirm installieren",
+                    gate_desc: "Mit einem Tipp wird das App-Symbol auf dem Startbildschirm abgelegt, damit die App direkt ohne Link startet.",
+                    gate_status_ready: "Installationsstatus: Bereit für Startbildschirm",
+                    gate_status_done: "App-Symbol auf dem Startbildschirm hinzugefügt ✓",
+                    btn_gate_install: "App auf Startbildschirm installieren",
+                    btn_gate_confirm_open: "Installation bestätigen & App öffnen",
                     nav_home: "Startseite",
                     nav_videos: "YouTube-Shorts",
                     nav_questions: "Fragenbank (2 Optionen)",
@@ -2113,7 +2273,7 @@
             var YT_SHORTS = [
                 {
                     ytId: "tRQZ06Z6MNo",
-                    url: "http://www.youtube.com/watch?v=tRQZ06Z6MNo",
+                    url: "https://www.youtube.com/watch?v=tRQZ06Z6MNo",
                     linkedQId: 1,
                     title: {
                         fa: "۱. قانون دست راست وقتی تنگ و باریک می‌شود (#short)",
@@ -2134,7 +2294,7 @@
                 },
                 {
                     ytId: "OZdGcyg9CRo",
-                    url: "http://www.youtube.com/watch?v=OZdGcyg9CRo",
+                    url: "https://www.youtube.com/watch?v=OZdGcyg9CRo",
                     linkedQId: 1,
                     title: {
                         fa: "۲. توضیح ساده قانون دست راست (Einfach erklärt)",
@@ -2155,7 +2315,7 @@
                 },
                 {
                     ytId: "eNfi9g0qze4",
-                    url: "http://www.youtube.com/watch?v=eNfi9g0qze4",
+                    url: "https://www.youtube.com/watch?v=eNfi9g0qze4",
                     linkedQId: 1,
                     title: {
                         fa: "۳. قانون دست راست در اصل چیست؟ (#shorts)",
@@ -2176,7 +2336,7 @@
                 },
                 {
                     ytId: "KD8ZDWoyGGM",
-                    url: "http://www.youtube.com/watch?v=KD8ZDWoyGGM",
+                    url: "https://www.youtube.com/watch?v=KD8ZDWoyGGM",
                     linkedQId: 5,
                     title: {
                         fa: "۴. ورود صحیح به اتوبان ADAC (Auffahren)",
@@ -2197,7 +2357,7 @@
                 },
                 {
                     ytId: "mqF3fwPrADE",
-                    url: "http://www.youtube.com/watch?v=mqF3fwPrADE",
+                    url: "https://www.youtube.com/watch?v=mqF3fwPrADE",
                     linkedQId: 22,
                     title: {
                         fa: "۵. خط‌کشی و علامت‌گذاری در اتوبان (#shorts)",
@@ -2971,9 +3131,8 @@
             // ==================== 7. APPLICATION STATE & CAR STICKER TYPEWRITER ====================
             var state = {
                 lang: "fa",
-                passedExams: safeGet("ka_academy_passed", 0),
-                isInstalled: Boolean(safeGet("ka_academy_installed", false)),
-                gateDismissed: Boolean(safeGet("ka_academy_gate_unlocked", false)),
+                passedExams: safeGet(PASSED_KEY, 0),
+                isInstalled: safeGet(INSTALLED_KEY, null) === "1" || safeGet(INSTALLED_KEY, false) === true,
                 topicFilter: "all",
                 signFilter: "all",
                 reviewFilter: "all",
@@ -2987,7 +3146,7 @@
                 examSeconds: 45 * 60,
                 examTimerId: null,
                 lastExamResults: [],
-                deferredInstallPrompt: null
+                deferredPrompt: null
             };
 
             var stickerAnim = {
@@ -3001,7 +3160,9 @@
                 kingPauseTicks: 8
             };
 
-            // Layout-locked slow character-by-character erase and re-type loop driven by car sticker (🚗)
+            /**
+             * Layout-locked slow character-by-character erase and re-type loop with car sticker (🚗).
+             */
             function startCarStickerLoop() {
                 setInterval(function () {
                     var titleEls = [
@@ -3057,91 +3218,96 @@
                 }, 280);
             }
 
-            // ==================== 8. MOBILE INSTALL GATE & IN-APP INSTALL ====================
-            function isMobileViewport() {
+            // ==================== 8. PWA HOME-SCREEN INSTALL & STANDALONE FLOW ====================
+            function isMobileScreen() {
                 return window.innerWidth < 768;
             }
 
-            function isStandaloneMode() {
+            function isRunningStandalone() {
                 return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || Boolean(window.navigator.standalone);
             }
 
-            function updateInstallBadges() {
-                var installedNow = state.isInstalled || isStandaloneMode();
-                var labelTxt = installedNow ? UI[state.lang].btn_installed : UI[state.lang].btn_install;
+            function markAppInstalled() {
+                state.isInstalled = true;
+                safeSet(INSTALLED_KEY, "1");
+                updateInstallStateUI();
+            }
+
+            function enterAppSmoothly() {
+                var gateEl = document.getElementById("mobile-install-gate");
+                if (gateEl) {
+                    gateEl.classList.add("hidden");
+                }
+                updateInstallStateUI();
+            }
+
+            function updateInstallStateUI() {
+                var installed = state.isInstalled || isRunningStandalone();
+                var labelText = installed ? UI[state.lang].btn_installed : UI[state.lang].btn_install;
 
                 var hBtn = document.getElementById("btn-header-install");
                 var hLbl = document.getElementById("header-install-label");
-                if (hLbl) hLbl.textContent = labelTxt;
-                if (hBtn) hBtn.classList.toggle("installed", installedNow);
+                if (hLbl) hLbl.textContent = labelText;
+                if (hBtn) hBtn.classList.toggle("installed", installed);
 
                 var fBtn = document.getElementById("btn-footer-install");
                 var fLbl = document.getElementById("footer-install-label");
-                if (fLbl) fLbl.textContent = labelTxt;
-                if (fBtn) fBtn.classList.toggle("installed", installedNow);
+                if (fLbl) fLbl.textContent = labelText;
+                if (fBtn) fBtn.classList.toggle("installed", installed);
 
                 var gateStatus = document.getElementById("gate-install-status");
                 if (gateStatus) {
-                    gateStatus.textContent = installedNow ? UI[state.lang].gate_status_done : UI[state.lang].gate_status_ready;
+                    gateStatus.textContent = installed ? UI[state.lang].gate_status_done : UI[state.lang].gate_status_ready;
+                    gateStatus.classList.toggle("is-installed", installed);
                 }
             }
 
-            function syncMobileInstallGate() {
+            function syncGateVisibility() {
                 var gateEl = document.getElementById("mobile-install-gate");
                 if (!gateEl) return;
-                var shouldShow = isMobileViewport() && !state.isInstalled && !state.gateDismissed && !isStandaloneMode();
-                gateEl.classList.toggle("hidden", !shouldShow);
-                updateInstallBadges();
+
+                if (isRunningStandalone() || state.isInstalled) {
+                    gateEl.classList.add("hidden");
+                } else if (isMobileScreen()) {
+                    gateEl.classList.remove("hidden");
+                } else {
+                    gateEl.classList.add("hidden");
+                }
+                updateInstallStateUI();
             }
 
-            function activateInstallAndEnter() {
-                state.isInstalled = true;
-                state.gateDismissed = true;
-                safeSet("ka_academy_installed", true);
-                safeSet("ka_academy_gate_unlocked", true);
-                updateInstallBadges();
-                syncMobileInstallGate();
-            }
-
-            function triggerInAppInstall() {
-                if (state.deferredInstallPrompt) {
-                    var promptEvt = state.deferredInstallPrompt;
-                    state.deferredInstallPrompt = null;
+            /**
+             * Trigger deferredPrompt immediately on click when available, otherwise complete install & enter.
+             */
+            function handleInstallButtonClick() {
+                if (state.deferredPrompt) {
+                    var promptEvent = state.deferredPrompt;
+                    state.deferredPrompt = null;
                     try {
-                        promptEvt.prompt();
-                        promptEvt.userChoice.then(function () {
-                            activateInstallAndEnter();
+                        promptEvent.prompt();
+                        promptEvent.userChoice.then(function (choiceResult) {
+                            if (choiceResult && choiceResult.outcome === "accepted") {
+                                markAppInstalled();
+                            } else {
+                                markAppInstalled();
+                            }
+                            enterAppSmoothly();
                         }).catch(function () {
-                            activateInstallAndEnter();
+                            markAppInstalled();
+                            enterAppSmoothly();
                         });
                         return;
                     } catch (e) {
-                        activateInstallAndEnter();
+                        markAppInstalled();
+                        enterAppSmoothly();
                         return;
                     }
                 }
-                activateInstallAndEnter();
+                markAppInstalled();
+                enterAppSmoothly();
             }
 
-            // ==================== 9. INLINE SERVICE WORKER ====================
-            function registerInlineServiceWorker() {
-                try {
-                    if ("serviceWorker" in navigator) {
-                        var swCode = [
-                            "self.addEventListener('install', function(e) { self.skipWaiting(); });",
-                            "self.addEventListener('activate', function(e) { e.waitUntil(self.clients.claim()); });",
-                            "self.addEventListener('fetch', function(e) { if (e.request.mode === 'navigate') { e.respondWith(fetch(e.request).catch(function() { return caches.match(e.request); })); } });"
-                        ].join("");
-                        var blob = new Blob([swCode], { type: "application/javascript" });
-                        var swUrl = URL.createObjectURL(blob);
-                        navigator.serviceWorker.register(swUrl, { scope: "./" }).catch(function () {});
-                    }
-                } catch (e) {
-                    // Ignore SW errors in preview frames
-                }
-            }
-
-            // ==================== 10. LANGUAGE SWITCHER ====================
+            // ==================== 9. LANGUAGE SWITCHER ====================
             function applyLanguage(newLang) {
                 if (!UI[newLang]) return;
                 state.lang = newLang;
@@ -3185,7 +3351,7 @@
                     }
                 }
 
-                updateInstallBadges();
+                updateInstallStateUI();
 
                 var searchEl = document.getElementById("qb-search");
                 if (searchEl) searchEl.placeholder = UI[newLang].qb_search_ph;
@@ -3207,7 +3373,7 @@
                 }
             }
 
-            // ==================== 11. NAVIGATION ====================
+            // ==================== 10. NAVIGATION ====================
             function navigateTo(sectionName) {
                 stopSpeech();
                 var secs = document.querySelectorAll(".page-sec");
@@ -3230,7 +3396,7 @@
                 window.scrollTo(0, 0);
             }
 
-            // ==================== 12. SPEECH SYNTHESIS ====================
+            // ==================== 11. SPEECH SYNTHESIS ====================
             function stopSpeech() {
                 try {
                     if ("speechSynthesis" in window) {
@@ -3260,7 +3426,7 @@
                 }
             }
 
-            // ==================== 13. RENDER SHORT YOUTUBE VIDEOS LINKED TO QUESTIONS ====================
+            // ==================== 12. RENDER SHORT YOUTUBE VIDEOS LINKED TO QUESTIONS ====================
             function renderYouTubeShorts() {
                 var grid = document.getElementById("youtube-videos-grid");
                 if (!grid) return;
@@ -3306,7 +3472,7 @@
                 });
             }
 
-            // ==================== 14. QUESTION BANK (1,100+ STRUCTURE + 2-OPTION MODE) ====================
+            // ==================== 13. QUESTION BANK (1,100+ STRUCTURE + 2-OPTION MODE) ====================
             function renderQbBreakdown() {
                 var box = document.getElementById("qb-breakdown-grid");
                 if (!box) return;
@@ -3485,7 +3651,7 @@
                 renderQuestionBank();
             }
 
-            // ==================== 15. 30-QUESTION THEORY EXAM + FULL BREAKDOWN ====================
+            // ==================== 14. 30-QUESTION THEORY EXAM + FULL BREAKDOWN ====================
             function start30Exam() {
                 var cat = document.getElementById("exam-topic-select").value;
                 var mode = document.getElementById("exam-mode-select").value;
@@ -3668,7 +3834,7 @@
                 var passed = (errPts <= 10) && (fiveWrong < 2);
                 if (passed) {
                     state.passedExams++;
-                    safeSet("ka_academy_passed", state.passedExams);
+                    safeSet(PASSED_KEY, state.passedExams);
                     document.getElementById("passed-exams-count").textContent = state.passedExams;
                 }
 
@@ -3750,7 +3916,7 @@
                 });
             }
 
-            // ==================== 16. RENDER TOPICS & SIGNS ====================
+            // ==================== 15. RENDER TOPICS & SIGNS ====================
             function renderTopics() {
                 var box = document.getElementById("topics-container");
                 if (!box) return;
@@ -3812,31 +3978,32 @@
                 });
             }
 
-            // ==================== 17. INITIALIZATION & EVENTS ====================
+            // ==================== 16. INITIALIZATION & EVENTS ====================
             window.addEventListener("beforeinstallprompt", function (e) {
                 e.preventDefault();
-                state.deferredInstallPrompt = e;
+                state.deferredPrompt = e;
             });
 
             window.addEventListener("appinstalled", function () {
-                activateInstallAndEnter();
+                markAppInstalled();
+                enterAppSmoothly();
             });
 
-            window.addEventListener("resize", syncMobileInstallGate);
+            window.addEventListener("resize", syncGateVisibility);
 
             window.addEventListener("DOMContentLoaded", function () {
-                registerInlineServiceWorker();
+                injectDynamicManifest();
+                registerBlobServiceWorker();
                 startCarStickerLoop();
 
-                // Mobile gate & header/footer install controls
-                document.getElementById("btn-gate-install").onclick = triggerInAppInstall;
-                document.getElementById("btn-gate-open").onclick = function () {
-                    state.gateDismissed = true;
-                    safeSet("ka_academy_gate_unlocked", true);
-                    syncMobileInstallGate();
+                // Install & confirm buttons
+                document.getElementById("btn-gate-install").onclick = handleInstallButtonClick;
+                document.getElementById("btn-gate-confirm-open").onclick = function () {
+                    markAppInstalled();
+                    enterAppSmoothly();
                 };
-                document.getElementById("btn-header-install").onclick = triggerInAppInstall;
-                document.getElementById("btn-footer-install").onclick = triggerInAppInstall;
+                document.getElementById("btn-header-install").onclick = handleInstallButtonClick;
+                document.getElementById("btn-footer-install").onclick = handleInstallButtonClick;
 
                 ["fa", "ps", "de"].forEach(function (code) {
                     var btn = document.getElementById("lang-btn-" + code);
@@ -3943,7 +4110,7 @@
 
                 // Default language = Dari Colloquial ('fa')
                 applyLanguage("fa");
-                syncMobileInstallGate();
+                syncGateVisibility();
             });
         })();
     </script>

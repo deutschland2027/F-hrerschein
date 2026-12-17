@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#0f172a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="DEUTSCHE FÜHRERSCHEIN AKADEMIE">
-    <title>DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD</title>
-    <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22DEUTSCHE%20F%C3%9CHRERSCHEIN%20AKADEMIE%20-%20KING%20ASAD%22%2C%22short_name%22%3A%22F%C3%BChrerAkademie%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520100%2520100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%25230f172a%27%2F%253E%253Ctext%2520x%3D%2750%27%2520y%3D%2764%27%2520font-size%3D%2752%27%2520text-anchor%3D%27middle%27%253E%25F0%259F%259A%2597%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%3A%22any%22%2C%22type%3A%27image%2Fsvg%2Bxml%27%2C%22purpose%3A%27any%20maskable%27%7D%5D%7D">
+    <meta name="apple-mobile-web-app-title" content="FÜHRERSCHEN AKADEME">
+    <title>FÜHRERSCHEN AKADEME</title>
+    <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22F%C3%9CHRERSCHEN%20AKADEME%22%2C%22short_name%22%3A%22F%C3%BChrerAkademe%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520100%2520100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%25230f172a%27%2F%253E%253Ctext%2520x%3D%2750%27%2520y%3D%2764%27%2520font-size%3D%2752%27%2520text-anchor%3D%27middle%27%253E%25F0%259F%259A%2597%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%3A%22any%22%2C%22type%3A%27image%2Fsvg%2Bxml%27%2C%22purpose%3A%27any%20maskable%27%7D%5D%7D">
     <style>
         /* ==================== DESIGN TOKENS & BASE STYLES ==================== */
         :root {
@@ -197,10 +197,11 @@
             }
         }
 
-        /* ==================== CAR STICKER TYPE/ERASE EFFECT ==================== */
+        /* ==================== LAYOUT-LOCKED CAR STICKER TYPE/ERASE EFFECT ==================== */
         .car-sticker-stage {
             display: inline-flex;
             align-items: center;
+            justify-content: flex-start;
             gap: 8px;
             padding: 3px 10px;
             border-radius: 11px;
@@ -209,11 +210,31 @@
             max-width: 100%;
             direction: ltr;
             unicode-bidi: isolate;
+            contain: layout;
+        }
+
+        .car-sticker-slot {
+            position: relative;
+            display: inline-grid;
+            align-items: center;
+            min-height: 1.3em;
+            overflow: hidden;
+        }
+
+        .car-sticker-ghost {
+            grid-area: 1 / 1;
+            visibility: hidden;
+            pointer-events: none;
+            white-space: nowrap;
+            direction: ltr;
+            font-family: var(--font-ltr);
+            letter-spacing: 0.3px;
+            user-select: none;
         }
 
         .car-sticker-text {
+            grid-area: 1 / 1;
             display: inline-block;
-            min-height: 1.2em;
             white-space: nowrap;
             direction: ltr;
             font-family: var(--font-ltr);
@@ -956,7 +977,7 @@
     <header class="site-header">
         <div class="container">
             <div class="header-top">
-                <!-- Animated German <-> Afghanistan Flag Logo + Car Sticker Erasing/Typing Title -->
+                <!-- Animated German <-> Afghanistan Flag Logo + Layout-Locked Car Sticker Title -->
                 <div class="brand-wrap" id="brand-home-btn">
                     <div class="flag-cycle-logo" aria-label="Germany & Afghanistan Animated Flag">
                         <!-- German Flag Layer -->
@@ -980,14 +1001,20 @@
                     <div>
                         <div class="brand-title">
                             <span class="car-sticker-stage">
-                                <span class="car-sticker-text" id="sticker-site-title">DEUTSCHE FÜHRERSCHEIN AKADEMIE</span>
+                                <span class="car-sticker-slot">
+                                    <span class="car-sticker-ghost" aria-hidden="true">FÜHRERSCHEN AKADEME</span>
+                                    <span class="car-sticker-text" id="sticker-site-title">FÜHRERSCHEN AKADEME</span>
+                                </span>
                                 <span class="car-sticker-icon" aria-hidden="true">🚗</span>
                             </span>
                         </div>
                         <p class="brand-sub">
-                            <span data-i18n="site_sub">Führerschein • ساخته شده با زحمت توسط</span>
+                            <span data-i18n="site_sub">فغوشاین آلمان • ساخته شده با زحمت توسط</span>
                             <span class="car-sticker-stage" style="padding:2px 8px;">
-                                <span class="car-sticker-text king-gold" id="sticker-king-asad">KING ASAD 👑</span>
+                                <span class="car-sticker-slot">
+                                    <span class="car-sticker-ghost king-gold" aria-hidden="true">KING ASAD 👑</span>
+                                    <span class="car-sticker-text king-gold" id="sticker-king-asad">KING ASAD 👑</span>
+                                </span>
                                 <span class="car-sticker-icon" style="font-size:14px;" aria-hidden="true">🚗</span>
                             </span>
                         </p>
@@ -1003,9 +1030,8 @@
                     <div class="lang-switcher" role="group" aria-label="Language Selector">
                         <span class="lang-label" data-i18n="lang_label">زبان:</span>
                         <button type="button" class="lang-btn active" id="lang-btn-fa" data-lang="fa">دری عامیانه</button>
-                        <button type="button" class="lang-btn" id="lang-btn-ps" data-lang="ps">پشتو</button>
+                        <button type="button" class="lang-btn" id="lang-btn-ps" data-lang="ps">پښتو</button>
                         <button type="button" class="lang-btn" id="lang-btn-de" data-lang="de">Deutsch</button>
-                        <button type="button" class="lang-btn" id="lang-btn-en" data-lang="en">English</button>
                     </div>
                 </div>
             </div>
@@ -1056,13 +1082,13 @@
                 <div class="hero-box">
                     <div class="hero-pill">
                         <span>👑</span>
-                        <span data-i18n="hero_pill">DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD • زبان پیش‌فرض: دری عامیانه</span>
+                        <span data-i18n="hero_pill">FÜHRERSCHEN AKADEME • ساخته شده توسط KING ASAD • زبان پیش‌فرض: دری عامیانه</span>
                     </div>
                     <h2 class="hero-title" data-i18n="hero_title">
                         تمام درس‌های فغوشاین آلمان را ساده یاد بگیر تا در تمام امتحانات رانندگی کامیاب شوی!
                     </h2>
                     <p class="hero-desc" data-i18n="hero_desc">
-                        اپلیکیشن و وب‌سایت عمومی رایگان برای همه: ویدیوهای کوتاه یوتیوب مرتبط به سوالات مهم همراه با ترجمه صوتی و متنی به دری عامیانه، پشتو، آلمانی یا انگلیسی؛ بانک سوالات با حالت ۲ گزینه‌ای و امتیازدهی در پایان؛ امتحان تیوری ۳۰ سوالی با کارنامه کامل جواب‌های درست و غلط؛ و تمام درس‌ها، سرعت‌ها، سرک‌ها، اشاره‌ها، توقف، سبقت، موتر، بایسکیل، موترسایکل و تابلوها.
+                        اپلیکیشن و وب‌سایت عمومی رایگان برای همه: ویدیوهای کوتاه یوتیوب مرتبط به سوالات مهم همراه با ترجمه صوتی و متنی به دری عامیانه، پشتو یا آلمانی؛ بانک سوالات با حالت ۲ گزینه‌ای و امتیازدهی در پایان؛ امتحان تیوری ۳۰ سوالی با کارنامه کامل جواب‌های درست و غلط؛ و تمام درس‌ها، سرعت‌ها، سرک‌ها، اشاره‌ها، توقف، سبقت، موتر، بایسکیل، موترسایکل و تابلوها.
                     </p>
                     <div style="display:flex; flex-wrap:wrap; gap:10px;">
                         <button type="button" class="btn btn-gold" data-goto="videos">🎬 <span data-i18n="btn_go_videos">ویدیوهای کوتاه یوتیوب</span></button>
@@ -1154,9 +1180,8 @@
                         </div>
                         <div class="chip-row" style="background:var(--bg-subtle); padding:6px; border-radius:12px; border:1px solid var(--border);">
                             <button type="button" class="chip-btn vid-lang-btn active" data-lang="fa">دری عامیانه</button>
-                            <button type="button" class="chip-btn vid-lang-btn" data-lang="ps">پشتو</button>
+                            <button type="button" class="chip-btn vid-lang-btn" data-lang="ps">پښتو</button>
                             <button type="button" class="chip-btn vid-lang-btn" data-lang="de">Deutsch</button>
-                            <button type="button" class="chip-btn vid-lang-btn" data-lang="en">English</button>
                         </div>
                     </div>
                 </div>
@@ -1407,18 +1432,21 @@
                         </div>
                         <div class="hero-pill"><span data-i18n="ab_role">سازنده و زحمت‌کش این سایت و اپلیکیشن عمومی</span></div>
                         <div class="car-sticker-stage" style="margin:0 auto 10px auto; padding:4px 12px;">
-                            <span class="car-sticker-text king-gold" id="about-king-sticker" style="font-size:24px; font-weight:900;">KING ASAD 👑</span>
+                            <span class="car-sticker-slot">
+                                <span class="car-sticker-ghost king-gold" aria-hidden="true" style="font-size:24px; font-weight:900;">KING ASAD 👑</span>
+                                <span class="car-sticker-text king-gold" id="about-king-sticker" style="font-size:24px; font-weight:900;">KING ASAD 👑</span>
+                            </span>
                             <span class="car-sticker-icon" style="font-size:20px;" aria-hidden="true">🚗</span>
                         </div>
                         <p style="margin:0 auto 14px auto; max-width:740px; font-size:15px;" data-i18n="ab_bio">
-                            این سایت و اپلیکیشن عمومی توسط KING ASAD با زحمت و تلاش زیاد ساخته شده تا همه بتوانند قوانین، تابلوها، ویدیوهای کوتاه یوتیوب، درس‌های رانندگی و سوالات تیوری را به زبان دری عامیانه، پشتو، آلمانی و انگلیسی بخوانند و در امتحانات رانندگی کامیاب شوند.
+                            این سایت و اپلیکیشن عمومی توسط KING ASAD با زحمت و تلاش زیاد ساخته شده تا همه بتوانند قوانین، تابلوها، ویدیوهای کوتاه یوتیوب، درس‌های رانندگی و سوالات تیوری را به زبان دری عامیانه، پشتو و آلمانی بخوانند و در امتحانات رانندگی کامیاب شوند.
                         </p>
                     </div>
 
                     <div class="grid-3">
                         <div class="stat-card">
-                            <h4 style="margin:0 0 6px 0; font-weight:900;" data-i18n="ab_c1_t">۴ زبان کامل (پیش‌فرض: دری عامیانه)</h4>
-                            <p class="stat-sub" style="font-size:12px;" data-i18n="ab_c1_d">دری عامیانه، پشتو، آلمانی و انگلیسی در تمام بخش‌ها.</p>
+                            <h4 style="margin:0 0 6px 0; font-weight:900;" data-i18n="ab_c1_t">۳ زبان کامل (پیش‌فرض: دری عامیانه)</h4>
+                            <p class="stat-sub" style="font-size:12px;" data-i18n="ab_c1_d">دری عامیانه، پشتو و آلمانی در تمام بخش‌ها.</p>
                         </div>
                         <div class="stat-card">
                             <h4 style="margin:0 0 6px 0; font-weight:900;" data-i18n="ab_c2_t">ویدیوهای کوتاه مرتبط با سوالات</h4>
@@ -1460,8 +1488,8 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <div>
-                <p style="margin:0; font-weight:900; color:#ffffff; font-size:15px; direction:ltr; text-align:start;" data-i18n="ft_brand">DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD</p>
-                <p style="margin:4px 0 0 0; font-size:12px; color:#94a3b8;" data-i18n="ft_note">دری عامیانه • پشتو • Deutsch • English</p>
+                <p style="margin:0; font-weight:900; color:#ffffff; font-size:15px; direction:ltr; text-align:start;" data-i18n="ft_brand">FÜHRERSCHEN AKADEME</p>
+                <p style="margin:4px 0 0 0; font-size:12px; color:#94a3b8;" data-i18n="ft_note">دری عامیانه • پښتو • Deutsch</p>
             </div>
             <div class="footer-king-box">
                 <p style="margin:0; font-size:13px; font-weight:800; color:#ffffff;">
@@ -1502,14 +1530,14 @@
                     .replace(/"/g, "&quot;");
             }
 
-            // ==================== 1. FULL 4-LANGUAGE DICTIONARY (DARI COLLOQUIAL DEFAULT) ====================
+            // ==================== 1. FULL 3-LANGUAGE DICTIONARY (DARI COLLOQUIAL DEFAULT) ====================
             var UI = {
                 fa: {
                     dir: "rtl",
                     langTag: "fa-AF",
-                    sticker_title: "DEUTSCHE FÜHRERSCHEIN AKADEMIE",
+                    sticker_title: "FÜHRERSCHEN AKADEME",
                     sticker_king: "KING ASAD 👑",
-                    site_sub: "Führerschein • ساخته شده با زحمت توسط",
+                    site_sub: "فغوشاین آلمان • ساخته شده با زحمت توسط",
                     lang_label: "زبان:",
                     btn_install: "نصب اپلیکیشن",
                     nav_home: "خانه",
@@ -1524,9 +1552,9 @@
                     mob_qb: "سوالات",
                     mob_exam: "امتحان ۳۰",
                     mob_topics: "درس‌ها",
-                    hero_pill: "DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD • زبان پیش‌فرض: دری عامیانه",
+                    hero_pill: "FÜHRERSCHEN AKADEME • ساخته شده توسط KING ASAD • زبان پیش‌فرض: دری عامیانه",
                     hero_title: "تمام درس‌های فغوشاین آلمان را ساده یاد بگیر تا در تمام امتحانات رانندگی کامیاب شوی!",
-                    hero_desc: "اپلیکیشن و وب‌سایت عمومی رایگان برای همه: ویدیوهای کوتاه یوتیوب مرتبط به سوالات مهم همراه با ترجمه صوتی و متنی به دری عامیانه، پشتو، آلمانی یا انگلیسی؛ بانک سوالات با حالت ۲ گزینه‌ای و امتیازدهی در پایان؛ امتحان تیوری ۳۰ سوالی با کارنامه کامل جواب‌های درست و غلط؛ و تمام درس‌ها، سرعت‌ها، سرک‌ها، اشاره‌ها، توقف، سبقت، موتر، بایسکیل، موترسایکل و تابلوها.",
+                    hero_desc: "اپلیکیشن و وب‌سایت عمومی رایگان برای همه: ویدیوهای کوتاه یوتیوب مرتبط به سوالات مهم همراه با ترجمه صوتی و متنی به دری عامیانه، پشتو یا آلمانی؛ بانک سوالات با حالت ۲ گزینه‌ای و امتیازدهی در پایان؛ امتحان تیوری ۳۰ سوالی با کارنامه کامل جواب‌های درست و غلط؛ و تمام درس‌ها، سرعت‌ها، سرک‌ها، اشاره‌ها، توقف، سبقت، موتر، بایسکیل، موترسایکل و تابلوها.",
                     btn_go_videos: "ویدیوهای کوتاه یوتیوب",
                     btn_go_exam: "شروع امتحان تیوری ۳۰ سوالی",
                     btn_go_qb: "بانک سوالات ۲ گزینه‌ای",
@@ -1631,9 +1659,9 @@
                     sf_prohibition: "ممنوعیت و توقف",
                     sf_mandatory: "دستوری",
                     ab_role: "سازنده و زحمت‌کش این سایت و اپلیکیشن عمومی",
-                    ab_bio: "این سایت و اپلیکیشن عمومی توسط KING ASAD با زحمت و تلاش زیاد ساخته شده تا همه بتوانند قوانین، تابلوها، ویدیوهای کوتاه یوتیوب، درس‌های رانندگی و سوالات تیوری را به زبان دری عامیانه، پشتو، آلمانی و انگلیسی بخوانند و در امتحانات رانندگی کامیاب شوند.",
-                    ab_c1_t: "۴ زبان کامل (پیش‌فرض: دری عامیانه)",
-                    ab_c1_d: "دری عامیانه، پشتو، آلمانی و انگلیسی در تمام بخش‌ها.",
+                    ab_bio: "این سایت و اپلیکیشن عمومی توسط KING ASAD با زحمت و تلاش زیاد ساخته شده تا همه بتوانند قوانین، تابلوها، ویدیوهای کوتاه یوتیوب، درس‌های رانندگی و سوالات تیوری را به زبان دری عامیانه، پشتو و آلمانی بخوانند و در امتحانات رانندگی کامیاب شوند.",
+                    ab_c1_t: "۳ زبان کامل (پیش‌فرض: دری عامیانه)",
+                    ab_c1_d: "دری عامیانه، پشتو و آلمانی در تمام بخش‌ها.",
                     ab_c2_t: "ویدیوهای کوتاه مرتبط با سوالات",
                     ab_c2_d: "راهنمای آلمانی همراه با ترجمه و خوانش صوتی.",
                     ab_c3_t: "۲ گزینه‌ای و کارنامه ۳۰ سوالی",
@@ -1643,15 +1671,15 @@
                     inst_android: "📱 اندروید (Chrome): روی منوی سه‌نقطه (⋮) بزنید و «Add to Home screen / نصب برنامه» را انتخاب کنید.",
                     inst_ios: "🍏 آیفون (Safari): روی دکمه Share بزنید و «Add to Home Screen» را انتخاب کنید.",
                     inst_ok: "فهمیدم",
-                    ft_brand: "DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD",
-                    ft_note: "دری عامیانه • پشتو • Deutsch • English"
+                    ft_brand: "FÜHRERSCHEN AKADEME",
+                    ft_note: "دری عامیانه • پښتو • Deutsch"
                 },
                 ps: {
                     dir: "rtl",
                     langTag: "ps",
-                    sticker_title: "DEUTSCHE FÜHRERSCHEIN AKADEMIE",
+                    sticker_title: "FÜHRERSCHEN AKADEME",
                     sticker_king: "KING ASAD 👑",
-                    site_sub: "Führerschein • په زحمت جوړه شوې د:",
+                    site_sub: "د جرمني فغوشاین • په زحمت جوړه شوې د:",
                     lang_label: "ژبه:",
                     btn_install: "اپلیکیشن نصبول",
                     nav_home: "کورپاڼه",
@@ -1666,7 +1694,7 @@
                     mob_qb: "پوښتنې",
                     mob_exam: "امتحان ۳۰",
                     mob_topics: "درسونه",
-                    hero_pill: "د جرمني فغوشاین اکاډمۍ - KING ASAD • دري، پښتو، الماني او انګلیسي",
+                    hero_pill: "FÜHRERSCHEN AKADEME • جوړه شوې د KING ASAD لخوا • دري، پښتو او الماني",
                     hero_title: "د جرمني د فغوشاین ټول درسونه په اسانۍ زده کړئ ترڅو په ازموینو کې بریالي شئ!",
                     hero_desc: "د ټولو لپاره وړیا عامه اپلیکیشن او ویب پاڼه: له مهمو پوښتنو سره تړلې لنډې یوټیوب ویډیوګانې له غږیزې او لیکلې ژباړې سره، د پوښتنو بانک په ۲ ځوابیز حالت او پای نمرو سره، ۳۰ پوښتنې امتحان له سم او غلط کارنامې سره، او ټول درسونه او لوحې.",
                     btn_go_videos: "د یوټیوب لنډې ویډیوګانې",
@@ -1773,9 +1801,9 @@
                     sf_prohibition: "بندیز او درېدل",
                     sf_mandatory: "امر لوحې",
                     ab_role: "د دې عامه ویب پاڼې او اپلیکیشن جوړونکی",
-                    ab_bio: "دا عامه ویب پاڼه او اپلیکیشن د KING ASAD لخوا په ډېر زحمت جوړ شوی ترڅو ټول قوانین، لوحې، لنډې ویډیوګانې، درسونه او پوښتنې په دري عامیانه، پښتو، الماني او انګلیسي زده کړي.",
-                    ab_c1_t: "۴ بشپړې ژبې",
-                    ab_c1_d: "دري عامیانه، پښتو، الماني او انګلیسي.",
+                    ab_bio: "دا عامه ویب پاڼه او اپلیکیشن د KING ASAD لخوا په ډېر زحمت جوړ شوی ترڅو ټول قوانین، لوحې، لنډې ویډیوګانې، درسونه او پوښتنې په دري عامیانه، پښتو او الماني زده کړي.",
+                    ab_c1_t: "۳ بشپړې ژبې",
+                    ab_c1_d: "دري عامیانه، پښتو او الماني.",
                     ab_c2_t: "له پوښتنو سره تړلې لنډې ویډیوګانې",
                     ab_c2_d: "الماني لارښوونه له ژباړې او غږ سره.",
                     ab_c3_t: "۲ ځوابیز او ۳۰ پوښتنې کارنامه",
@@ -1785,13 +1813,13 @@
                     inst_android: "📱 انډرویډ (Chrome): د درې نقطو (⋮) منیو کې «Add to Home screen / نصب برنامه» وټاکئ.",
                     inst_ios: "🍏 آیفون (Safari): د Share تڼۍ کېکاږئ او «Add to Home Screen» وټاکئ.",
                     inst_ok: "پوه شوم",
-                    ft_brand: "DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD",
-                    ft_note: "دري عامیانه • پښتو • Deutsch • English"
+                    ft_brand: "FÜHRERSCHEN AKADEME",
+                    ft_note: "دری عامیانه • پښتو • Deutsch"
                 },
                 de: {
                     dir: "ltr",
                     langTag: "de-DE",
-                    sticker_title: "DEUTSCHE FÜHRERSCHEIN AKADEMIE",
+                    sticker_title: "FÜHRERSCHEN AKADEME",
                     sticker_king: "KING ASAD 👑",
                     site_sub: "Führerschein • Mit viel Mühe erstellt von",
                     lang_label: "Sprache:",
@@ -1808,7 +1836,7 @@
                     mob_qb: "Fragen",
                     mob_exam: "Prüfung 30",
                     mob_topics: "Lektionen",
-                    hero_pill: "Führerschein Akademie Deutschland - KING ASAD • Dari, Paschtu, Deutsch & Englisch",
+                    hero_pill: "FÜHRERSCHEN AKADEME • Erstellt von KING ASAD • Dari, Paschtu & Deutsch",
                     hero_title: "Alle Führerschein-Lektionen klar lernen und jede Prüfung bestehen!",
                     hero_desc: "Öffentliche App & Website für alle: kurze YouTube-Videos passend zu wichtigen Prüfungsfragen mit Übersetzung und Sprachausgabe, Fragenbank im 2-Optionen-Modus mit Endbewertung, 30-Fragen-Theorieprüfung mit Richtig/Falsch-Auswertung sowie alle Themen und Verkehrszeichen.",
                     btn_go_videos: "YouTube-Shorts ansehen",
@@ -1915,9 +1943,9 @@
                     sf_prohibition: "Verbot & Halten",
                     sf_mandatory: "Gebot",
                     ab_role: "Gründer & Entwickler dieser öffentlichen Plattform",
-                    ab_bio: "Mit viel Mühe und Hingabe von KING ASAD erstellt, damit alle Lernenden auf Dari, Paschtu, Deutsch und Englisch sicher bestehen.",
-                    ab_c1_t: "4 vollständige Sprachen",
-                    ab_c1_d: "Dari, Paschtu, Deutsch & Englisch.",
+                    ab_bio: "Mit viel Mühe und Hingabe von KING ASAD erstellt, damit alle Lernenden auf Dari, Paschtu und Deutsch sicher bestehen.",
+                    ab_c1_t: "3 vollständige Sprachen",
+                    ab_c1_d: "Dari, Paschtu & Deutsch.",
                     ab_c2_t: "Kurze Videos passend zu Fragen",
                     ab_c2_d: "Deutsche Anleitung mit Übersetzung & Audio.",
                     ab_c3_t: "2-Optionen & 30-Fragen-Bericht",
@@ -1927,150 +1955,8 @@
                     inst_android: "📱 Android (Chrome): Im Menü (⋮) „Zum Startbildschirm hinzufügen / App installieren“ wählen.",
                     inst_ios: "🍏 iPhone (Safari): Auf Teilen tippen und „Zum Home-Bildschirm“ wählen.",
                     inst_ok: "Verstanden",
-                    ft_brand: "DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD",
-                    ft_note: "Dari • Paschtu • Deutsch • English"
-                },
-                en: {
-                    dir: "ltr",
-                    langTag: "en",
-                    sticker_title: "DEUTSCHE FÜHRERSCHEIN AKADEMIE",
-                    sticker_king: "KING ASAD 👑",
-                    site_sub: "Führerschein • Crafted with hard work by",
-                    lang_label: "Language:",
-                    btn_install: "Install App",
-                    nav_home: "Home",
-                    nav_videos: "YouTube Shorts",
-                    nav_questions: "Question Bank (2-Opt)",
-                    nav_exam: "30-Question Exam",
-                    nav_topics: "Lessons & Help",
-                    nav_signs: "Traffic Signs",
-                    nav_about: "Creator (KING ASAD)",
-                    mob_home: "Home",
-                    mob_videos: "Shorts",
-                    mob_qb: "Questions",
-                    mob_exam: "Exam 30",
-                    mob_topics: "Lessons",
-                    hero_pill: "German Driving Academy - KING ASAD • Default: Dari Colloquial",
-                    hero_title: "Learn German driving lessons clearly and pass every theory test!",
-                    hero_desc: "Public web app for everyone: short YouTube videos linked to key theory questions with translated captions and voice playback, 2-option question bank with scoring, 30-question exam with full right/wrong review, plus all topics and traffic signs.",
-                    btn_go_videos: "Watch YouTube Shorts",
-                    btn_go_exam: "Start 30-Question Exam",
-                    btn_go_qb: "2-Option Question Bank",
-                    st_q_l: "Question Bank Structure",
-                    st_q_s: "2-Option Mode + End Score",
-                    st_ex_l: "Theory Exam",
-                    st_ex_s: "30 Questions + Right/Wrong",
-                    st_v_l: "YouTube Shorts",
-                    st_v_s: "Linked to Questions + Audio",
-                    st_p_l: "Passed Exams",
-                    st_p_s: "Saved locally on device",
-                    ft_vid_t: "YouTube Shorts Linked to Questions",
-                    ft_vid_d: "Short videos on right-of-way and autobahn linked directly to key questions with translation and audio.",
-                    ft_qb_t: "2-Option Question Bank",
-                    ft_qb_d: "Pick A or B, calculate score at the end, and inspect right (green) and wrong (red) answers.",
-                    ft_ex_t: "30-Question Exam with Full Report",
-                    ft_ex_d: "30-question exam with 2-option toggle and full right/wrong breakdown with reasons.",
-                    ft_top_t: "All Lessons & Problem Solver",
-                    ft_top_d: "Speeds, roads, signs & lights, stopping/parking, overtaking, cars, bikes, motorcycles & practical exam.",
-                    ft_sg_t: "German Traffic Signs",
-                    ft_sg_d: "Danger, priority, prohibition, and mandatory signs with SVG and translation.",
-                    ft_ab_t: "Built by KING ASAD",
-                    ft_ab_d: "Created with hard work and dedication by KING ASAD.",
-                    cred_tag: "Creator & Developer of this Public Platform",
-                    cred_text: "Built with hard work and dedication by:",
-                    btn_about_king: "About KING ASAD",
-                    vid_sec_title: "Short YouTube Videos Linked to Key Questions",
-                    vid_sec_desc: "Each short video connects directly to a key theory question; switching language updates captions, translation, and speech playback.",
-                    btn_open_yt: "Open on YouTube",
-                    btn_listen_tr: "Read Translation Aloud",
-                    btn_listen_de: "Read German Aloud",
-                    lbl_linked_q: "Linked to Question:",
-                    lbl_de_guide: "🇩🇪 German Guide:",
-                    lbl_tr_guide: "Translation in Selected Language:",
-                    qb_sec_title: "Theory Question Bank & Answers (1,100+ Structure)",
-                    qb_sec_desc: "Answer in 2-option mode (A & B) and tap 'Submit & Calculate Score' to see your score and right/wrong answers.",
-                    btn_qb_two_opt: "2-Option Mode (A / B)",
-                    btn_qb_grade: "Submit & Calculate Score",
-                    btn_qb_reset: "Reset & Try Again",
-                    qb_search_ph: "Search questions or German terms...",
-                    qcf_all: "All Categories",
-                    qcf_vorfahrt: "Right of Way & Junctions (Vorfahrt)",
-                    qcf_signs: "Signs & Traffic Lights",
-                    qcf_speed: "Speed, Distance & Stopping",
-                    qcf_autobahn: "Autobahn, Roads & Overtaking",
-                    qcf_vehicles: "Cars, Bicycles, Motorcycles & Tech",
-                    qb_res_title: "Question Bank Score & Result",
-                    lbl_reason: "Reason:",
-                    ex_title: "30-Question German Theory Exam",
-                    ex_desc: "Complete 30 exam questions. Toggle 2-option mode anytime and view error points plus every right and wrong answer at the end.",
-                    ex_select_label: "Select Exam Scope:",
-                    ex_opt_all: "Full 30-Question Exam (All Topics)",
-                    ex_mode_label: "Answer Mode:",
-                    ex_m_two: "2-Option Mode (A / B)",
-                    ex_m_std: "Standard (A / B / C)",
-                    ex_m_qcount: "Questions",
-                    ex_m_time: "Exam Time",
-                    ex_m_max: "Max Fehlerpunkte",
-                    ex_m_rep: "End Report",
-                    ex_m_rep_v: "Right + Wrong",
-                    btn_start_exam: "Start 30-Question Exam",
-                    lbl_q: "Question",
-                    btn_ex_2opt: "Switch to 2 Options",
-                    btn_ex_stdopt: "Switch to Standard",
-                    btn_finish_exam: "Finish & View Report",
-                    btn_prev: "Previous",
-                    btn_next: "Next",
-                    sc_right: "Correct",
-                    sc_wrong: "Wrong",
-                    sc_pts: "Fehlerpunkte",
-                    sc_pct: "Score %",
-                    btn_retry_exam: "New 30-Question Exam",
-                    rep_heading: "Complete Question Breakdown: Inspect Right & Wrong Answers",
-                    rev_f_all: "All Questions",
-                    rev_f_ok: "✅ Correct",
-                    rev_f_bad: "❌ Wrong",
-                    verdict_pass_t: "Congratulations! You Passed the 30-Question Exam 🎉",
-                    verdict_pass_s: "Great job! Your Fehlerpunkte are within the passing limit.",
-                    verdict_fail_t: "Exam Not Passed — Review Your Breakdown ❌",
-                    verdict_fail_s: "Too many Fehlerpunkte or two 5-point questions wrong. Check every question below.",
-                    badge_ok: "Correct ✓",
-                    badge_bad: "Wrong ✗",
-                    lbl_picked: "Your Choice:",
-                    lbl_right_is: "Correct Answer:",
-                    lbl_none: "No Selection",
-                    top_sec_title: "Complete German Driving Lessons & Topics",
-                    top_sec_desc: "Speeds, roads, signs & signals, stopping/parking, overtaking, cars, bikes, motorcycles, practical test & problem solver.",
-                    tf_all: "All Topics",
-                    tf_speed: "⚡ Speed Limits",
-                    tf_roads: "🛣️ Roads & Routes",
-                    tf_signals: "🚦 Signs & Signals",
-                    tf_parking: "🅿️ Stopping & Parking",
-                    tf_flow: "↪️ Right of Way & Passing",
-                    tf_vehicles: "🚗 Cars, Bikes & Motorcycles",
-                    tf_practical: "🎯 Practical Exam",
-                    tf_solver: "🛠️ Problem Solver",
-                    sg_title: "German Traffic Signs (Verkehrszeichen)",
-                    sg_desc: "Danger, priority, prohibition, and mandatory signs with SVG and translation.",
-                    sf_all: "All Signs",
-                    sf_priority: "Priority & Roads",
-                    sf_danger: "Danger",
-                    sf_prohibition: "Prohibition & Parking",
-                    sf_mandatory: "Mandatory",
-                    ab_role: "Creator & Developer of this Public App",
-                    ab_bio: "Built with hard work and dedication by KING ASAD so learners can study rules, signs, short YouTube videos, lessons, and questions in Dari, Pashto, German, and English.",
-                    ab_c1_t: "4 Full Languages",
-                    ab_c1_d: "Dari Colloquial, Pashto, German & English.",
-                    ab_c2_t: "Shorts Linked to Questions",
-                    ab_c2_d: "German guide with translation & voice.",
-                    ab_c3_t: "2-Option & 30-Question Report",
-                    ab_c3_d: "Scoring and clear right/wrong breakdown.",
-                    inst_title: "Install on Your Phone or Computer",
-                    inst_desc: "This public app by KING ASAD can be installed on mobile devices:",
-                    inst_android: "📱 Android (Chrome): Tap menu (⋮) and select 'Add to Home screen / Install app'.",
-                    inst_ios: "🍏 iPhone (Safari): Tap Share and select 'Add to Home Screen'.",
-                    inst_ok: "Got It",
-                    ft_brand: "DEUTSCHE FÜHRERSCHEIN AKADEMIE - KING ASAD",
-                    ft_note: "Dari Colloquial • Pashto • Deutsch • English"
+                    ft_brand: "FÜHRERSCHEN AKADEME",
+                    ft_note: "دری عامیانه • پښتو • Deutsch"
                 }
             };
 
@@ -2106,21 +1992,18 @@
                     title: {
                         fa: "۱. قانون دست راست وقتی تنگ و باریک می‌شود (#short)",
                         ps: "۱. د ښي لاس قانون چې لاره تنګه شي (#short)",
-                        de: "1. Rechts vor Links (wenn es eng wird) #short",
-                        en: "1. Right Before Left When Tight #short"
+                        de: "1. Rechts vor Links (wenn es eng wird) #short"
                     },
                     linkedQuestion: {
                         fa: "سوال #۱: در تقاطع بدون تابلو از دست راست موتر می‌آید؛ چه می‌کنید؟",
                         ps: "پوښتنه #۱: بې لوحې څلورلارې کې له ښي لاس موټر راځي؛ څه کوئ؟",
-                        de: "Frage #1: Kreuzung ohne Schilder — Fahrzeug von rechts.",
-                        en: "Question #1: Junction without signs — vehicle from right."
+                        de: "Frage #1: Kreuzung ohne Schilder — Fahrzeug von rechts."
                     },
                     deGuide: "Rechts vor Links gilt auch bei engen Straßen ohne Vorfahrtsschilder. Bremse frühzeitig und lasse den Verkehr von rechts durch.",
                     trGuide: {
                         fa: "قانون دست راست حتی در سرک‌های تنگ بدون تابلو هم جاری است؛ زودتر سرعت کم کن و بگذار کسی که از دست راست می‌آید اول رد شود.",
                         ps: "د ښي لاس قانون په تنګو بې لوحې سړکونو کې هم شته؛ ورو شئ او د ښي لاس موټر ته لاره ورکړئ.",
-                        de: "Rechts vor Links gilt auch bei engen Straßen ohne Vorfahrtsschilder. Bremse frühzeitig und lasse den Verkehr von rechts durch.",
-                        en: "Right-before-left applies on narrow roads without signs too; slow down early and let traffic from the right pass."
+                        de: "Rechts vor Links gilt auch bei engen Straßen ohne Vorfahrtsschilder. Bremse frühzeitig und lasse den Verkehr von rechts durch."
                     }
                 },
                 {
@@ -2130,21 +2013,18 @@
                     title: {
                         fa: "۲. توضیح ساده قانون دست راست (Einfach erklärt)",
                         ps: "۲. د ښي لاس قانون ساده تشریح (Einfach erklärt)",
-                        de: "2. Die Regel Rechts vor Links einfach erklärt",
-                        en: "2. Right Before Left Simply Explained"
+                        de: "2. Die Regel Rechts vor Links einfach erklärt"
                     },
                     linkedQuestion: {
                         fa: "سوال #۱ و #۹: در تقاطع بدون تابلو در شهر یا زون ۳۰ حق تقدم با کیست؟",
                         ps: "پوښتنه #۱ او #۹: په بې لوحې څلورلارې کې لومړیتوب د چا دی؟",
-                        de: "Frage #1 & #9: Vorfahrt an Kreuzungen ohne Schilder.",
-                        en: "Questions #1 & #9: Right of way at unsigned junctions."
+                        de: "Frage #1 & #9: Vorfahrt an Kreuzungen ohne Schilder."
                     },
                     deGuide: "Keine Schilder und keine Ampel bedeutet: Blick nach rechts und Vorfahrt gewähren, außer bei abgesenktem Bordstein.",
                     trGuide: {
                         fa: "وقتی تابلو و چراغ راهنمایی نباشد، اول طرف راست را نگاه کن و حق تقدم بده؛ مگر اینکه جدول/بوردست پایین‌آمده باشد.",
                         ps: "چې لوحه او څراغ نه وي، لومړی ښي لاس ته وګورئ او لومړیتوب ورکړئ.",
-                        de: "Keine Schilder und keine Ampel bedeutet: Blick nach rechts und Vorfahrt gewähren, außer bei abgesenktem Bordstein.",
-                        en: "No signs or lights means look right and yield, unless crossing a lowered curb."
+                        de: "Keine Schilder und keine Ampel bedeutet: Blick nach rechts und Vorfahrt gewähren, außer bei abgesenktem Bordstein."
                     }
                 },
                 {
@@ -2154,21 +2034,18 @@
                     title: {
                         fa: "۳. قانون دست راست در اصل چیست؟ (#shorts)",
                         ps: "۳. د ښي لاس قانون په اصل کې څه دی؟ (#shorts)",
-                        de: "3. Was ist eigentlich Rechts vor Links? #shorts",
-                        en: "3. What Is Right Before Left? #shorts"
+                        de: "3. Was ist eigentlich Rechts vor Links? #shorts"
                     },
                     linkedQuestion: {
                         fa: "سوال #۱: چرا نباید با اتکا به راه صاف سریع رد شویم؟",
                         ps: "پوښتنه #۱: ولې باید د ښي لاس لوري ته وګورو؟",
-                        de: "Frage #1: Warum immer nach rechts schauen?",
-                        en: "Question #1: Why check the right approach first?"
+                        de: "Frage #1: Warum immer nach rechts schauen?"
                     },
                     deGuide: "Rechts vor Links schützt an unübersichtlichen Kreuzungen: immer bremsbereit sein und Blickkontakt sichern.",
                     trGuide: {
                         fa: "در تقاطع‌های کور و کم‌دید، قانون دست راست جلوی تصادف را می‌گیرد؛ همیشه پای‌تان آماده ترمز باشد و دقیق نگاه کنید.",
                         ps: "د ښي لاس قانون په څلورلارو کې د ټکر مخه نیسي؛ تل ځیر اوسئ.",
-                        de: "Rechts vor Links schützt an unübersichtlichen Kreuzungen: immer bremsbereit sein und Blickkontakt sichern.",
-                        en: "Right-before-left prevents collisions at blind junctions; stay ready to brake and check carefully."
+                        de: "Rechts vor Links schützt an unübersichtlichen Kreuzungen: immer bremsbereit sein und Blickkontakt sichern."
                     }
                 },
                 {
@@ -2178,21 +2055,18 @@
                     title: {
                         fa: "۴. ورود صحیح به اتوبان ADAC (Auffahren)",
                         ps: "۴. اتوبان ته سم ننوتل ADAC (Auffahren)",
-                        de: "4. Auffahren auf die Autobahn | ADAC",
-                        en: "4. Merging Onto the Autobahn | ADAC"
+                        de: "4. Auffahren auf die Autobahn | ADAC"
                     },
                     linkedQuestion: {
                         fa: "سوال #۵ و #۶: ورود به اتوبان و رفتار پس از رد شدن از خروجی",
                         ps: "پوښتنه #۵ او #۶: اتوبان ته ننوتل او له خروجي د تېرېدو حل",
-                        de: "Frage #5 & #6: Autobahn-Auffahrt und Ausfahrt verpasst.",
-                        en: "Questions #5 & #6: Autobahn entry and missed exit."
+                        de: "Frage #5 & #6: Autobahn-Auffahrt und Ausfahrt verpasst."
                     },
                     deGuide: "Auf dem Beschleunigungsstreifen Geschwindigkeit anpassen, links blinken, Schulterblick machen und flüssig einfädeln.",
                     trGuide: {
                         fa: "در خط شتاب سرعت را هم‌سطح اتوبان کن، اشاره چپ بزن، نگاه شانه بزن و روان داخل خط شو.",
                         ps: "د ننوتلو په لین کې سرعت برابر کړئ، کیڼه اشاره ووهئ، د اوږې لید وکړئ او روان ننوځئ.",
-                        de: "Auf dem Beschleunigungsstreifen Geschwindigkeit anpassen, links blinken, Schulterblick machen und flüssig einfädeln.",
-                        en: "Match speed on the acceleration lane, signal left, shoulder-check, and merge smoothly."
+                        de: "Auf dem Beschleunigungsstreifen Geschwindigkeit anpassen, links blinken, Schulterblick machen und flüssig einfädeln."
                     }
                 },
                 {
@@ -2202,21 +2076,18 @@
                     title: {
                         fa: "۵. خط‌کشی و علامت‌گذاری در اتوبان (#shorts)",
                         ps: "۵. په اتوبان کې کرښې او نښې (#shorts)",
-                        de: "5. Autobahn / Markierung #shorts",
-                        en: "5. Autobahn Markings & Lanes #shorts"
+                        de: "5. Autobahn / Markierung #shorts"
                     },
                     linkedQuestion: {
                         fa: "سوال #۲۲ و #۱۴: خط‌کشی، تغییر خط و زیپ‌مانند در اتوبان",
                         ps: "پوښتنه #۲۲ او #۱۴: په اتوبان کې کرښې او د زیپ قاعده",
-                        de: "Frage #22 & #14: Fahrbahnmarkierungen und Reißverschluss.",
-                        en: "Questions #22 & #14: Lane markings and zipper merge."
+                        de: "Frage #22 & #14: Fahrbahnmarkierungen und Reißverschluss."
                     },
                     deGuide: "Beachte Fahrbahnmarkierungen, durchgezogene Linien und sicheres Einordnen ohne abruptes Bremsen.",
                     trGuide: {
                         fa: "به خط‌کشی سرک، خطوط ممتد و تغییر خط آرام بدون ترمز ناگهانی توجه کامل داشته باش.",
                         ps: "د سړک کرښو او بې ناڅاپي بریک لین بدلولو ته پوره پام وکړئ.",
-                        de: "Beachte Fahrbahnmarkierungen, durchgezogene Linien und sicheres Einordnen ohne abruptes Bremsen.",
-                        en: "Watch lane markings, solid lines, and merge smoothly without sudden braking."
+                        de: "Beachte Fahrbahnmarkierungen, durchgezogene Linien und sicheres Einordnen ohne abruptes Bremsen."
                     }
                 }
             ];
@@ -2229,20 +2100,18 @@
                     text: {
                         fa: "در تقاطع بدون تابلو با موتر آبی (A) هستید و از دست راست موتر زرد (B) می‌آید. چه می‌کنید؟",
                         ps: "په بې لوحې څلورلارې کې یئ او له ښي لاس ژېړ موټر (B) راځي. څه کوئ؟",
-                        de: "Kreuzung ohne Schilder: Gelbes Auto (B) kommt von rechts. Was gilt?",
-                        en: "Junction without signs: Yellow car (B) comes from the right. What applies?"
+                        de: "Kreuzung ohne Schilder: Gelbes Auto (B) kommt von rechts. Was gilt?"
                     },
                     opts: [
-                        { fa: "توقف می‌کنم و به موتر زرد (B) حق تقدم می‌دهم.", ps: "درېږم او ژېړ موټر (B) ته لومړیتوب ورکوم.", de: "Warten und dem gelben Fahrzeug (B) Vorfahrt gewähren.", en: "Wait and give right of way to the yellow car (B)." },
-                        { fa: "چون راه من صاف است، اول رد می‌شوم.", ps: "څرنګه چې لاره صفا ده، لومړی تېرېږم.", de: "Als Erster fahren, weil meine Spur frei aussieht.", en: "Go first because my road looks clear." },
-                        { fa: "با سرعت از جلوی او می‌گذرم.", ps: "په تېزۍ له مخه یې تېرېږم.", de: "Schnell davor vorbeifahren.", en: "Speed across ahead of it." }
+                        { fa: "توقف می‌کنم و به موتر زرد (B) حق تقدم می‌دهم.", ps: "درېږم او ژېړ موټر (B) ته لومړیتوب ورکوم.", de: "Warten und dem gelben Fahrzeug (B) Vorfahrt gewähren." },
+                        { fa: "چون راه من صاف است، اول رد می‌شوم.", ps: "څرنګه چې لاره صفا ده، لومړی تېرېږم.", de: "Als Erster fahren, weil meine Spur frei aussieht." },
+                        { fa: "با سرعت از جلوی او می‌گذرم.", ps: "په تېزۍ له مخه یې تېرېږم.", de: "Schnell davor vorbeifahren." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "قانون دست راست (Rechts vor Links): وسایط سمت راست حق تقدم دارند.",
                         ps: "د ښي لاس قانون: د ښي لاس وسایط لومړیتوب لري.",
-                        de: "Ohne Schilder hat der Verkehr von rechts Vorfahrt.",
-                        en: "Without signs, traffic coming from the right has right of way."
+                        de: "Ohne Schilder hat der Verkehr von rechts Vorfahrt."
                     }
                 },
                 {
@@ -2251,20 +2120,18 @@
                     text: {
                         fa: "تابلوی STOP چه دستوری می‌دهد؟",
                         ps: "د STOP لوحه څه امر کوي؟",
-                        de: "Was verlangt das Verkehrszeichen STOP?",
-                        en: "What does the STOP sign require?"
+                        de: "Was verlangt das Verkehrszeichen STOP?"
                     },
                     opts: [
-                        { fa: "توقف کامل چرخ‌ها در خط ایست و رعایت حق تقدم.", ps: "د درېدو پر کرښه بشپړ درېدل او د لومړیتوب رعایت.", de: "Vollständiges Anhalten an der Haltlinie und Vorfahrt gewähren.", en: "Complete stop at the stop line and yield right of way." },
-                        { fa: "اگر موتر نباشد، فقط آهسته رد شدن بدون ایست.", ps: "که موټر نه وي، بې له درېدو ورو تېرېدل.", de: "Ohne Halt langsam weiterfahren, wenn niemand kommt.", en: "Roll slowly through if no car is visible." },
-                        { fa: "فقط در شب ایستادن.", ps: "یوازې د شپې درېدل.", de: "Nur nachts anhalten.", en: "Stop only at night." }
+                        { fa: "توقف کامل چرخ‌ها در خط ایست و رعایت حق تقدم.", ps: "د درېدو پر کرښه بشپړ درېدل او د لومړیتوب رعایت.", de: "Vollständiges Anhalten an der Haltlinie und Vorfahrt gewähren." },
+                        { fa: "اگر موتر نباشد، فقط آهسته رد شدن بدون ایست.", ps: "که موټر نه وي، بې له درېدو ورو تېرېدل.", de: "Ohne Halt langsam weiterfahren, wenn niemand kommt." },
+                        { fa: "فقط در شب ایستادن.", ps: "یوازې د شپې درېدل.", de: "Nur nachts anhalten." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "در تابلوی STOP همیشه توقف کامل لازم است.",
                         ps: "د STOP لوحې ته بشپړ درېدل تل لازم دي.",
-                        de: "Am Stoppschild ist vollständiges Anhalten Pflicht.",
-                        en: "A full stop is always mandatory at a STOP sign."
+                        de: "Am Stoppschild ist vollständiges Anhalten Pflicht."
                     }
                 },
                 {
@@ -2273,20 +2140,18 @@
                     text: {
                         fa: "حداکثر سرعت مجاز عمومی در داخل شهر چقدر است؟",
                         ps: "په ښار کې عمومي اعظمي مجاز سرعت څومره دی؟",
-                        de: "Wie hoch ist die allgemeine Höchstgeschwindigkeit innerorts?",
-                        en: "What is the general speed limit inside built-up areas?"
+                        de: "Wie hoch ist die allgemeine Höchstgeschwindigkeit innerorts?"
                     },
                     opts: [
-                        { fa: "۵۰ کیلومتر در ساعت", ps: "په ساعت کې ۵۰ کیلومتره", de: "50 km/h", en: "50 km/h" },
-                        { fa: "۷۰ کیلومتر در ساعت", ps: "په ساعت کې ۷۰ کیلومتره", de: "70 km/h", en: "70 km/h" },
-                        { fa: "۴۰ کیلومتر در ساعت", ps: "په ساعت کې ۴۰ کیلومتره", de: "40 km/h", en: "40 km/h" }
+                        { fa: "۵۰ کیلومتر در ساعت", ps: "په ساعت کې ۵۰ کیلومتره", de: "50 km/h" },
+                        { fa: "۷۰ کیلومتر در ساعت", ps: "په ساعت کې ۷۰ کیلومتره", de: "70 km/h" },
+                        { fa: "۴۰ کیلومتر در ساعت", ps: "په ساعت کې ۴۰ کیلومتره", de: "40 km/h" }
                     ],
                     correct: [0],
                     exp: {
                         fa: "سرعت عمومی درون شهر ۵۰ km/h است.",
                         ps: "په ښار کې عمومي سرعت ۵۰ km/h دی.",
-                        de: "Innerorts gilt allgemein 50 km/h.",
-                        en: "The general urban speed limit in Germany is 50 km/h."
+                        de: "Innerorts gilt allgemein 50 km/h."
                     }
                 },
                 {
@@ -2295,20 +2160,18 @@
                     text: {
                         fa: "حداکثر سرعت مجاز موتر سواری در سرک‌های بیرون شهر چقدر است؟",
                         ps: "له ښار بهر د موټر اعظمي مجاز سرعت څومره دی؟",
-                        de: "Wie schnell dürfen Pkw außerorts auf Landstraßen maximal fahren?",
-                        en: "What is the maximum speed limit for cars on rural roads outside towns?"
+                        de: "Wie schnell dürfen Pkw außerorts auf Landstraßen maximal fahren?"
                     },
                     opts: [
-                        { fa: "۱۰۰ کیلومتر در ساعت", ps: "په ساعت کې ۱۰۰ کیلومتره", de: "100 km/h", en: "100 km/h" },
-                        { fa: "۱۳۰ کیلومتر در ساعت", ps: "په ساعت کې ۱۳۰ کیلومتره", de: "130 km/h", en: "130 km/h" },
-                        { fa: "۶۰ کیلومتر در ساعت", ps: "په ساعت کې ۶۰ کیلومتره", de: "60 km/h", en: "60 km/h" }
+                        { fa: "۱۰۰ کیلومتر در ساعت", ps: "په ساعت کې ۱۰۰ کیلومتره", de: "100 km/h" },
+                        { fa: "۱۳۰ کیلومتر در ساعت", ps: "په ساعت کې ۱۳۰ کیلومتره", de: "130 km/h" },
+                        { fa: "۶۰ کیلومتر در ساعت", ps: "په ساعت کې ۶۰ کیلومتره", de: "60 km/h" }
                     ],
                     correct: [0],
                     exp: {
                         fa: "بیرون شهر برای موتر سواری حداکثر سرعت ۱۰۰ km/h است.",
                         ps: "له ښار بهر د موټر اعظمي سرعت ۱۰۰ km/h دی.",
-                        de: "Außerorts gilt für Pkw maximal 100 km/h.",
-                        en: "Outside towns on rural roads, the limit for cars is 100 km/h."
+                        de: "Außerorts gilt für Pkw maximal 100 km/h."
                     }
                 },
                 {
@@ -2317,20 +2180,18 @@
                     text: {
                         fa: "کدام وسایط اجازه ورود به اتوبان دارند؟",
                         ps: "کوم وسایط اتوبان ته ننوتلی شي؟",
-                        de: "Welche Fahrzeuge dürfen auf die Autobahn fahren?",
-                        en: "Which vehicles are allowed onto the Autobahn?"
+                        de: "Welche Fahrzeuge dürfen auf die Autobahn fahren?"
                     },
                     opts: [
-                        { fa: "وسایطی که سرعت ثبت‌شده‌شان بالای ۶۰ km/h باشد.", ps: "هغه وسایط چې سرعت یې تر ۶۰ km/h زیات وي.", de: "Kraftfahrzeuge über 60 km/h Höchstgeschwindigkeit.", en: "Motor vehicles capable of more than 60 km/h." },
-                        { fa: "بایسکیل برقی کندرو.", ps: "ورو برقي بایسکل.", de: "Langsame E-Bikes.", en: "Slow e-bikes." },
-                        { fa: "موتورسیکلت ۲۵ km/h.", ps: "د ۲۵ km/h موټرسایکل.", de: "Mofas bis 25 km/h.", en: "Mopeds up to 25 km/h." }
+                        { fa: "وسایطی که سرعت ثبت‌شده‌شان بالای ۶۰ km/h باشد.", ps: "هغه وسایط چې سرعت یې تر ۶۰ km/h زیات وي.", de: "Kraftfahrzeuge über 60 km/h Höchstgeschwindigkeit." },
+                        { fa: "بایسکیل برقی کندرو.", ps: "ورو برقي بایسکل.", de: "Langsame E-Bikes." },
+                        { fa: "موتورسیکلت ۲۵ km/h.", ps: "د ۲۵ km/h موټرسایکل.", de: "Mofas bis 25 km/h." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "ورود به اتوبان مخصوص وسایط بالای ۶۰ km/h است.",
                         ps: "اتوبان یوازې له ۶۰ km/h چټکو وسایطو لپاره دی.",
-                        de: "Nur Kfz mit mehr als 60 km/h Höchstgeschwindigkeit.",
-                        en: "Only motor vehicles with a design speed above 60 km/h."
+                        de: "Nur Kfz mit mehr als 60 km/h Höchstgeschwindigkeit."
                     }
                 },
                 {
@@ -2339,20 +2200,18 @@
                     text: {
                         fa: "از خروجی اتوبان رد شدید؛ چه می‌کنید؟",
                         ps: "له اتوبان خروجي تېر شوئ؛ څه کوئ؟",
-                        de: "Ausfahrt verpasst auf der Autobahn: Was tun?",
-                        en: "You missed your Autobahn exit. What should you do?"
+                        de: "Ausfahrt verpasst auf der Autobahn: Was tun?"
                     },
                     opts: [
-                        { fa: "به راه ادامه می‌دهم و از خروجی بعدی خارج می‌شوم.", ps: "مخکې ځم او له راتلونکې خروجي وځم.", de: "Weiterfahren und die nächste Ausfahrt nehmen.", en: "Keep driving and take the next exit." },
-                        { fa: "دنده عقب می‌گیرم یا دور می‌زنم.", ps: "شاته ځم یا دور وهم.", de: "Rückwärts fahren oder wenden.", en: "Reverse or make a U-turn." },
-                        { fa: "در خط سرعت می‌ایستم.", ps: "په چټک لین کې درېږم.", de: "Auf der Überholspur anhalten.", en: "Stop on the overtaking lane." }
+                        { fa: "به راه ادامه می‌دهم و از خروجی بعدی خارج می‌شوم.", ps: "مخکې ځم او له راتلونکې خروجي وځم.", de: "Weiterfahren und die nächste Ausfahrt nehmen." },
+                        { fa: "دنده عقب می‌گیرم یا دور می‌زنم.", ps: "شاته ځم یا دور وهم.", de: "Rückwärts fahren oder wenden." },
+                        { fa: "در خط سرعت می‌ایستم.", ps: "په چټک لین کې درېږم.", de: "Auf der Überholspur anhalten." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "دور زدن و دنده عقب در اتوبان کاملاً ممنوع است.",
                         ps: "په اتوبان کې دور وهل او شاته تلل منع دي.",
-                        de: "Wenden und Rückwärtsfahren sind verboten.",
-                        en: "Reversing and turning around on the Autobahn are forbidden."
+                        de: "Wenden und Rückwärtsfahren sind verboten."
                     }
                 },
                 {
@@ -2361,20 +2220,18 @@
                     text: {
                         fa: "عابر پیاده به خط عابر نزدیک می‌شود؛ چطور عمل می‌کنید؟",
                         ps: "پیاده کس د پیاده کرښې ته نږدې کېږي؛ څه کوئ؟",
-                        de: "Fußgänger am Zebrastreifen: Wie verhalten Sie sich?",
-                        en: "A pedestrian approaches a crosswalk. How do you act?"
+                        de: "Fußgänger am Zebrastreifen: Wie verhalten Sie sich?"
                     },
                     opts: [
-                        { fa: "سرعت کم می‌کنم، در صورت نیاز می‌ایستم و سبقت نمی‌گیرم.", ps: "سرعت کموم، درېږم او سبقت نه وهم.", de: "Tempo reduzieren, anhalten und nicht überholen.", en: "Slow down, stop if needed, and do not overtake." },
-                        { fa: "پیش از عابر با سرعت سبقت می‌گیرم.", ps: "له پیاده کس مخکې په تېزۍ سبقت وهم.", de: "Schnell vor dem Fußgänger überholen.", en: "Overtake quickly ahead of the pedestrian." },
-                        { fa: "فقط چراغ بالا می‌زنم.", ps: "یوازې رڼا پورته کوم.", de: "Nur Fernlicht geben.", en: "Only flash high beams." }
+                        { fa: "سرعت کم می‌کنم، در صورت نیاز می‌ایستم و سبقت نمی‌گیرم.", ps: "سرعت کموم، درېږم او سبقت نه وهم.", de: "Tempo reduzieren, anhalten und nicht überholen." },
+                        { fa: "پیش از عابر با سرعت سبقت می‌گیرم.", ps: "له پیاده کس مخکې په تېزۍ سبقت وهم.", de: "Schnell vor dem Fußgänger überholen." },
+                        { fa: "فقط چراغ بالا می‌زنم.", ps: "یوازې رڼا پورته کوم.", de: "Nur Fernlicht geben." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "در خط عابر پیاده عابر حق تقدم دارد و سبقت ممنوع است.",
                         ps: "پر پیاده کرښه پیاده کس لومړیتوب لري او سبقت منع دی.",
-                        de: "Vorrang für Fußgänger, Überholverbot.",
-                        en: "Pedestrians have priority at crosswalks and overtaking is prohibited."
+                        de: "Vorrang für Fußgänger, Überholverbot."
                     }
                 },
                 {
@@ -2383,20 +2240,18 @@
                     text: {
                         fa: "در میدان / گولایی چطور رفتار می‌کنید؟",
                         ps: "په ګولایي کې څنګه عمل کوئ؟",
-                        de: "Verhalten am Kreisverkehr?",
-                        en: "How do you behave at a roundabout?"
+                        de: "Verhalten am Kreisverkehr?"
                     },
                     opts: [
-                        { fa: "داخل گولایی حق تقدم دارد و هنگام خروج اشاره راست می‌زنم.", ps: "دننه موټر لومړیتوب لري او وتلو کې ښۍ اشاره وهم.", de: "Vorfahrt im Kreis; beim Ausfahren rechts blinken.", en: "Traffic inside has priority; signal right when exiting." },
-                        { fa: "هنگام ورود اشاره چپ می‌زنم و داخل می‌پرم.", ps: "ننوتلو کې کیڼه اشاره وهم او ورننوځم.", de: "Beim Einfahren links blinken und hineindrängen.", en: "Signal left when entering and cut in." },
-                        { fa: "مخالف جهت عقربه ساعت نمی‌چرخم.", ps: "د ساعت خلاف نه ګرځم.", de: "Falsch herum fahren.", en: "Drive counter-clockwise wrongly." }
+                        { fa: "داخل گولایی حق تقدم دارد و هنگام خروج اشاره راست می‌زنم.", ps: "دننه موټر لومړیتوب لري او وتلو کې ښۍ اشاره وهم.", de: "Vorfahrt im Kreis; beim Ausfahren rechts blinken." },
+                        { fa: "هنگام ورود اشاره چپ می‌زنم و داخل می‌پرم.", ps: "ننوتلو کې کیڼه اشاره وهم او ورننوځم.", de: "Beim Einfahren links blinken und hineindrängen." },
+                        { fa: "مخالف جهت عقربه ساعت می‌چرخم.", ps: "د ساعت خلاف ګرځم.", de: "Falsch herum fahren." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "در گولایی وسایط داخل حق تقدم دارند و هنگام خروج اشاره راست زده می‌شود.",
                         ps: "دننه موټر لومړیتوب لري او د وتلو پر مهال ښۍ اشاره وهل کېږي.",
-                        de: "Im Kreisverkehr gilt Vorfahrt im Kreis; beim Verlassen rechts blinken.",
-                        en: "Cars inside the roundabout have priority; indicate right on exit."
+                        de: "Im Kreisverkehr gilt Vorfahrt im Kreis; beim Verlassen rechts blinken."
                     }
                 },
                 {
@@ -2405,20 +2260,18 @@
                     text: {
                         fa: "در زون سرعت ۳۰ (Tempo-30-Zone) چه قاعده‌ای مهم است؟",
                         ps: "د ۳۰ سرعت په زون کې کومه قاعده مهمه ده؟",
-                        de: "Was gilt in einer Tempo-30-Zone?",
-                        en: "What rule applies in a Tempo-30 zone?"
+                        de: "Was gilt in einer Tempo-30-Zone?"
                     },
                     opts: [
-                        { fa: "حداکثر سرعت ۳۰ km/h و در تقاطع‌های بدون تابلو قانون دست راست.", ps: "اعظمي سرعت ۳۰ او بې لوحې څلورلارو کې د ښي لاس قانون.", de: "Max. 30 km/h und an Kreuzungen ohne Schilder Rechts vor Links.", en: "Max 30 km/h and right-before-left at unsigned junctions." },
-                        { fa: "سرعت ۶۰ km/h آزاد است.", ps: "۶۰ سرعت ازاد دی.", de: "60 km/h sind erlaubt.", en: "60 km/h is allowed." },
-                        { fa: "حق تقدم با موترهای تندرو است.", ps: "لومړیتوب له چټکو موټرو سره دی.", de: "Schnellere Fahrzeuge haben Vorfahrt.", en: "Faster cars have priority." }
+                        { fa: "حداکثر سرعت ۳۰ km/h و در تقاطع‌های بدون تابلو قانون دست راست.", ps: "اعظمي سرعت ۳۰ او بې لوحې څلورلارو کې د ښي لاس قانون.", de: "Max. 30 km/h und an Kreuzungen ohne Schilder Rechts vor Links." },
+                        { fa: "سرعت ۶۰ km/h آزاد است.", ps: "۶۰ سرعت ازاد دی.", de: "60 km/h sind erlaubt." },
+                        { fa: "حق تقدم با موترهای تندرو است.", ps: "لومړیتوب له چټکو موټرو سره دی.", de: "Schnellere Fahrzeuge haben Vorfahrt." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "در زون ۳۰ حداکثر سرعت ۳۰ است و غالباً قانون دست راست برقرار است.",
                         ps: "په زون ۳۰ کې اعظمي سرعت ۳۰ دی او د ښي لاس قانون عملي کېږي.",
-                        de: "Maximal 30 km/h; oft gilt Rechts vor Links.",
-                        en: "Max 30 km/h; right-before-left typically applies at junctions."
+                        de: "Maximal 30 km/h; oft gilt Rechts vor Links."
                     }
                 },
                 {
@@ -2427,20 +2280,18 @@
                     text: {
                         fa: "تابلوی توقف مطلقاً ممنوع یعنی چه؟",
                         ps: "د مطلق درېدو بندیز لوحه څه معنی لري؟",
-                        de: "Was bedeutet das absolute Haltverbot?",
-                        en: "What does a total stopping prohibition sign mean?"
+                        de: "Was bedeutet das absolute Haltverbot?"
                     },
                     opts: [
-                        { fa: "ایستادن و پارک کردن روی سرک ممنوع است.", ps: "پر سړک درېدل او پارک کول منع دي.", de: "Halten und Parken auf der Fahrbahn sind verboten.", en: "Stopping and parking on the carriageway are prohibited." },
-                        { fa: "تا ۱۵ دقیقه توقف مجاز است.", ps: "تر ۱۵ دقیقو درېدل مجاز دي.", de: "Halten bis 15 Minuten ist erlaubt.", en: "Stopping up to 15 minutes is allowed." },
-                        { fa: "فقط در روز ممنوع است.", ps: "یوازې د ورځې منع دی.", de: "Nur tagsüber verboten.", en: "Forbidden only during daytime." }
+                        { fa: "ایستادن و پارک کردن روی سرک ممنوع است.", ps: "پر سړک درېدل او پارک کول منع دي.", de: "Halten und Parken auf der Fahrbahn sind verboten." },
+                        { fa: "تا ۱۵ دقیقه توقف مجاز است.", ps: "تر ۱۵ دقیقو درېدل مجاز دي.", de: "Halten bis 15 Minuten ist erlaubt." },
+                        { fa: "فقط در روز ممنوع است.", ps: "یوازې د ورځې منع دی.", de: "Nur tagsüber verboten." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "در Absolutes Haltverbot ایستادن روی سرک ممنوع است.",
                         ps: "په دې لوحه کې پر سړک درېدل منع دي.",
-                        de: "Kein Halten oder Parken auf der Fahrbahn.",
-                        en: "No stopping or parking on the roadway."
+                        de: "Kein Halten oder Parken auf der Fahrbahn."
                     }
                 },
                 {
@@ -2449,20 +2300,18 @@
                     text: {
                         fa: "در توقف محدود (Eingeschränktes Haltverbot) چه چیزی مجاز است؟",
                         ps: "په محدود درېدو کې څه شی مجاز دی؟",
-                        de: "Was ist beim eingeschränkten Haltverbot erlaubt?",
-                        en: "What is allowed under restricted stopping prohibition?"
+                        de: "Was ist beim eingeschränkten Haltverbot erlaubt?"
                     },
                     opts: [
-                        { fa: "توقف کوتاه تا ۳ دقیقه (مثلاً پیاده/سوار کردن)، اما پارک کردن نه.", ps: "تر ۳ دقیقو لنډ درېدل مجاز دي خو پارک نه.", de: "Kurzes Halten bis 3 Min., aber kein Parken.", en: "Brief stop up to 3 min., but no parking." },
-                        { fa: "پارک شبانه‌روزی مجاز است.", ps: "د شپې او ورځې پارک مجاز دی.", de: "Dauerparken ist erlaubt.", en: "All-day parking is allowed." },
-                        { fa: "ورود با موتر ممنوع است.", ps: "د موټر ننوتل منع دي.", de: "Einfahrt verboten.", en: "Entry is forbidden." }
+                        { fa: "توقف کوتاه تا ۳ دقیقه (مثلاً پیاده/سوار کردن)، اما پارک کردن نه.", ps: "تر ۳ دقیقو لنډ درېدل مجاز دي خو پارک نه.", de: "Kurzes Halten bis 3 Min., aber kein Parken." },
+                        { fa: "پارک شبانه‌روزی مجاز است.", ps: "د شپې او ورځې پارک مجاز دی.", de: "Dauerparken ist erlaubt." },
+                        { fa: "ورود با موتر ممنوع است.", ps: "د موټر ننوتل منع دي.", de: "Einfahrt verboten." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "توقف کوتاه تا ۳ دقیقه مجاز است ولی پارک کردن ممنوع است.",
                         ps: "تر ۳ دقیقو درېدل شته خو پارک کول منع دي.",
-                        de: "Halten bis 3 Minuten erlaubt, Parken verboten.",
-                        en: "Stopping up to 3 minutes allowed; parking prohibited."
+                        de: "Halten bis 3 Minuten erlaubt, Parken verboten."
                     }
                 },
                 {
@@ -2471,20 +2320,18 @@
                     text: {
                         fa: "هنگام سبقت از بایسکیل‌سوار چه فاصله جانبی را رعایت کنید؟",
                         ps: "له بایسکل د سبقت پر مهال د غاړې واټن څومره دی؟",
-                        de: "Seitenabstand beim Überholen von Radfahrern?",
-                        en: "What side clearance must you keep when overtaking cyclists?"
+                        de: "Seitenabstand beim Überholen von Radfahrern?"
                     },
                     opts: [
-                        { fa: "حداقل ۱.۵ متر در شهر و ۲ متر بیرون شهر.", ps: "په ښار کې لږ تر لږه ۱.۵ متر او بهر ۲ متره.", de: "Mind. 1,5 m innerorts und mind. 2 m außerorts.", en: "At least 1.5 m in town and 2 m outside town." },
-                        { fa: "۲۰ سانتی‌متر کافی است.", ps: "۲۰ سانتي متره کافي دي.", de: "20 cm genügen.", en: "20 cm is enough." },
-                        { fa: "فقط در تاریکی فاصله بگیریم.", ps: "یوازې په تیاره کې واټن واخلو.", de: "Nur im Dunkeln Abstand halten.", en: "Only in the dark." }
+                        { fa: "حداقل ۱.۵ متر در شهر و ۲ متر بیرون شهر.", ps: "په ښار کې لږ تر لږه ۱.۵ متر او بهر ۲ متره.", de: "Mind. 1,5 m innerorts und mind. 2 m außerorts." },
+                        { fa: "۲۰ سانتی‌متر کافی است.", ps: "۲۰ سانتي متره کافي دي.", de: "20 cm genügen." },
+                        { fa: "فقط در تاریکی فاصله بگیریم.", ps: "یوازې په تیاره کې واټن واخلو.", de: "Nur im Dunkeln Abstand halten." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "حداقل فاصله با بایسکیل در شهر ۱.۵ متر و بیرون شهر ۲ متر است.",
                         ps: "په ښار کې ۱.۵ متر او بهر ۲ متره قانوني دی.",
-                        de: "1,5 m innerorts, 2 m außerorts.",
-                        en: "Minimum 1.5 m in town and 2 m outside town."
+                        de: "1,5 m innerorts, 2 m außerorts."
                     }
                 },
                 {
@@ -2493,20 +2340,18 @@
                     text: {
                         fa: "چرا موترسایکل‌سوار و بایسکیل‌سوار هنگام پیچیدن در خطر بیشتری هستند؟",
                         ps: "ولې موټرسایکل او بایسکل د ګرځېدو پر مهال ډېر په خطر کې وي؟",
-                        de: "Warum sind Rad- und Motorradfahrer beim Abbiegen gefährdet?",
-                        en: "Why are cyclists and motorcyclists especially at risk when turning?"
+                        de: "Warum sind Rad- und Motorradfahrer beim Abbiegen gefährdet?"
                     },
                     opts: [
-                        { fa: "چون کوچک‌ترند و در نقطه کور (Toter Winkel) ممکن است دیده نشوند.", ps: "ځکه کوچني دي او په ړوند کونج کې ښايي ونه لیدل شي.", de: "Weil sie schmal sind und im toten Winkel übersehen werden können.", en: "They are narrow and can be hidden in the blind spot." },
-                        { fa: "چون همیشه با سرعت ۲۰۰ می‌روند.", ps: "ځکه تل په ۲۰۰ سرعت ځي.", de: "Weil sie immer 200 km/h fahren.", en: "They always drive 200 km/h." },
-                        { fa: "چون حق تقدم ندارند.", ps: "ځکه لومړیتوب نه لري.", de: "Weil sie keine Vorfahrt haben.", en: "They have no right of way." }
+                        { fa: "چون کوچک‌ترند و در نقطه کور (Toter Winkel) ممکن است دیده نشوند.", ps: "ځکه کوچني دي او په ړوند کونج کې ښايي ونه لیدل شي.", de: "Weil sie schmal sind und im toten Winkel übersehen werden können." },
+                        { fa: "چون همیشه با سرعت ۲۰۰ می‌روند.", ps: "ځکه تل په ۲۰۰ سرعت ځي.", de: "Weil sie immer 200 km/h fahren." },
+                        { fa: "چون حق تقدم ندارند.", ps: "ځکه لومړیتوب نه لري.", de: "Weil sie keine Vorfahrt haben." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "همیشه آینه و نگاه شانه (Schulterblick) را انجام دهید.",
                         ps: "تل هنداره او د اوږې لید وکړئ.",
-                        de: "Spiegel- und Schulterblick sind Pflicht.",
-                        en: "Always check mirrors and do a shoulder check."
+                        de: "Spiegel- und Schulterblick sind Pflicht."
                     }
                 },
                 {
@@ -2515,20 +2360,18 @@
                     text: {
                         fa: "چه زمانی باید در اتوبان راه نجات (Rettungsgasse) باز کنید؟",
                         ps: "په اتوبان کې د ژغورنې لاره کله خلاصوئ؟",
-                        de: "Wann muss eine Rettungsgasse gebildet werden?",
-                        en: "When must you form an emergency lane (Rettungsgasse) on the Autobahn?"
+                        de: "Wann muss eine Rettungsgasse gebildet werden?"
                     },
                     opts: [
-                        { fa: "به محض کند شدن یا ایستادن ترافیک در اتوبان.", ps: "د ترافیک په ورو کېدو یا درېدو سره سمدلاسه.", de: "Sofort bei stockendem Verkehr oder Stau.", en: "Immediately as soon as traffic slows or stops." },
-                        { fa: "فقط وقتی صدای آژیر شنیدم.", ps: "یوازې د سائرن په اورېدو.", de: "Erst wenn Sirenen zu hören sind.", en: "Only when sirens are heard." },
-                        { fa: "فقط در روزهای جمعه.", ps: "یوازې د جمعې په ورځ.", de: "Nur freitags.", en: "Only on Fridays." }
+                        { fa: "به محض کند شدن یا ایستادن ترافیک در اتوبان.", ps: "د ترافیک په ورو کېدو یا درېدو سره سمدلاسه.", de: "Sofort bei stockendem Verkehr oder Stau." },
+                        { fa: "فقط وقتی صدای آژیر شنیدم.", ps: "یوازې د سائرن په اورېدو.", de: "Erst wenn Sirenen zu hören sind." },
+                        { fa: "فقط در روزهای جمعه.", ps: "یوازې د جمعې په ورځ.", de: "Nur freitags." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "به محض کند شدن حرکت در اتوبان باید راه نجات باز شود.",
                         ps: "د ترافیک په ورو کېدو سره لاره خلاصه کړئ.",
-                        de: "Sofort bei stockendem Verkehr bilden.",
-                        en: "Form it immediately when traffic slows down."
+                        de: "Sofort bei stockendem Verkehr bilden."
                     }
                 },
                 {
@@ -2537,20 +2380,18 @@
                     text: {
                         fa: "وقتی پولیس ترافیک اشاره می‌دهد، کدام حکم معتبر است؟",
                         ps: "کله چې پولیس اشاره ورکړي، کوم حکم معتبر دی؟",
-                        de: "Polizei regelt den Verkehr: Was gilt?",
-                        en: "A police officer directs traffic. What applies?"
+                        de: "Polizei regelt den Verkehr: Was gilt?"
                     },
                     opts: [
-                        { fa: "دستور پولیس بر چراغ و تابلو اولویت دارد.", ps: "د پولیس امر پر څراغ او لوحه لومړیتوب لري.", de: "Polizeizeichen gehen Ampeln und Schildern vor.", en: "Police signals override traffic lights and signs." },
-                        { fa: "چراغ سبز بر پولیس مقدم است.", ps: "شین څراغ پر پولیس لومړی دی.", de: "Grünes Licht geht vor.", en: "Green light overrides police." },
-                        { fa: "تابلو مهم‌تر از پولیس است.", ps: "لوحه تر پولیس مهمه ده.", de: "Schilder sind wichtiger.", en: "Signs are more important." }
+                        { fa: "دستور پولیس بر چراغ و تابلو اولویت دارد.", ps: "د پولیس امر پر څراغ او لوحه لومړیتوب لري.", de: "Polizeizeichen gehen Ampeln und Schildern vor." },
+                        { fa: "چراغ سبز بر پولیس مقدم است.", ps: "شین څراغ پر پولیس لومړی دی.", de: "Grünes Licht geht vor." },
+                        { fa: "تابلو مهم‌تر از پولیس است.", ps: "لوحه تر پولیس مهمه ده.", de: "Schilder sind wichtiger." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "دستور پولیس در بالاترین سطح اولویت قرار دارد.",
                         ps: "د پولیس امر تر ټولو لوړ لومړیتوب لري.",
-                        de: "Polizeianweisungen haben Vorrang.",
-                        en: "Police directions take top priority."
+                        de: "Polizeianweisungen haben Vorrang."
                     }
                 },
                 {
@@ -2559,20 +2400,18 @@
                     text: {
                         fa: "وقتی سرک خیس یا لغزنده باشد، مسافت توقف چطور تغییر می‌کند؟",
                         ps: "کله چې سړک لوند یا ښوی وي، د درېدو واټن څنګه بدلون کوي؟",
-                        de: "Wie ändert sich der Anhalteweg bei Nässe?",
-                        en: "How does stopping distance change on a wet road?"
+                        de: "Wie ändert sich der Anhalteweg bei Nässe?"
                     },
                     opts: [
-                        { fa: "بیشتر می‌شود؛ باید فاصله و سرعت را تنظیم کرد.", ps: "زیاتېږي؛ واټن او سرعت باید کم شي.", de: "Er verlängert sich; Abstand und Tempo anpassen.", en: "It increases; adjust speed and following distance." },
-                        { fa: "کم‌تر می‌شود.", ps: "کمېږي.", de: "Er wird kürzer.", en: "It becomes shorter." },
-                        { fa: "هیچ فرقی نمی‌کند.", ps: "هېڅ توپیر نه کوي.", de: "Er bleibt gleich.", en: "It stays the same." }
+                        { fa: "بیشتر می‌شود؛ باید فاصله و سرعت را تنظیم کرد.", ps: "زیاتېږي؛ واټن او سرعت باید کم شي.", de: "Er verlängert sich; Abstand und Tempo anpassen." },
+                        { fa: "کم‌تر می‌شود.", ps: "کمېږي.", de: "Er wird kürzer." },
+                        { fa: "هیچ فرقی نمی‌کند.", ps: "هېڅ توپیر نه کوي.", de: "Er bleibt gleich." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "در سرک خیس چسبندگی کمتر است و مسافت توقف بیشتر می‌شود.",
                         ps: "په لوند سړک د درېدو واټن زیاتېږي.",
-                        de: "Nässe verlängert den Brems- und Anhalteweg.",
-                        en: "Wet roads increase braking and stopping distance."
+                        de: "Nässe verlängert den Brems- und Anhalteweg."
                     }
                 },
                 {
@@ -2581,20 +2420,18 @@
                     text: {
                         fa: "تابلوی ورود ممنوع (Verbot der Einfahrt) یعنی چه؟",
                         ps: "د ننوتلو د بندیز لوحه څه معنی لري؟",
-                        de: "Was bedeutet „Verbot der Einfahrt“?",
-                        en: "What does the 'No Entry' sign mean?"
+                        de: "Was bedeutet „Verbot der Einfahrt“?"
                     },
                     opts: [
-                        { fa: "ورود از این مسیر ممنوع است.", ps: "له دې لارې ننوتل منع دي.", de: "Einfahrt aus dieser Richtung ist verboten.", en: "Entering from this direction is prohibited." },
-                        { fa: "پارک کردن تا ۱ ساعت مجاز است.", ps: "تر ۱ ساعت پارک مجاز دی.", de: "Parken bis 1 Stunde erlaubt.", en: "Parking up to 1 hour allowed." },
-                        { fa: "سرعت مجاز ۱۰۰ است.", ps: "سرعت ۱۰۰ دی.", de: "Tempo 100 erlaubt.", en: "Speed 100 allowed." }
+                        { fa: "ورود از این مسیر ممنوع است.", ps: "له دې لارې ننوتل منع دي.", de: "Einfahrt aus dieser Richtung ist verboten." },
+                        { fa: "پارک کردن تا ۱ ساعت مجاز است.", ps: "تر ۱ ساعت پارک مجاز دی.", de: "Parken bis 1 Stunde erlaubt." },
+                        { fa: "سرعت مجاز ۱۰۰ است.", ps: "سرعت ۱۰۰ دی.", de: "Tempo 100 erlaubt." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "از این سمت اجازه ورود به سرک را ندارید.",
                         ps: "له دې خوا ننوتل منع دي.",
-                        de: "Einfahrt verboten.",
-                        en: "Do not enter from this direction."
+                        de: "Einfahrt verboten."
                     }
                 },
                 {
@@ -2603,20 +2440,18 @@
                     text: {
                         fa: "در سرک یک‌طرفه (Einbahnstraße) چه حکمی جاری است؟",
                         ps: "په یو طرفه سړک کې څه حکم دی؟",
-                        de: "Was gilt auf einer Einbahnstraße?",
-                        en: "What rule applies on a one-way street?"
+                        de: "Was gilt auf einer Einbahnstraße?"
                     },
                     opts: [
-                        { fa: "حرکت فقط در جهت فلش؛ دور زدن و دنده عقب ممنوع است.", ps: "تګ یوازې د غشي په لوري؛ دور وهل او شاته تلل منع دي.", de: "Fahrt nur in Pfeilrichtung; kein Wenden/Rückwärtsfahren.", en: "Drive only in arrow direction; no U-turns or reversing." },
-                        { fa: "در هر دو جهت می‌شود رفت.", ps: "په دواړو خواوو تګ کېږي.", de: "Fahrt in beide Richtungen erlaubt.", en: "Driving both ways is allowed." },
-                        { fa: "فقط بایسکیل می‌تواند برعکس برود.", ps: "یوازې بایسکل سرچپه تلی شي.", de: "Gegenverkehr für alle erlaubt.", en: "Wrong-way driving allowed." }
+                        { fa: "حرکت فقط در جهت فلش؛ دور زدن و دنده عقب ممنوع است.", ps: "تګ یوازې د غشي په لوري؛ دور وهل او شاته تلل منع دي.", de: "Fahrt nur in Pfeilrichtung; kein Wenden/Rückwärtsfahren." },
+                        { fa: "در هر دو جهت می‌شود رفت.", ps: "په دواړو خواوو تګ کېږي.", de: "Fahrt in beide Richtungen erlaubt." },
+                        { fa: "فقط بایسکیل می‌تواند برعکس برود.", ps: "یوازې بایسکل سرچپه تلی شي.", de: "Gegenverkehr für alle erlaubt." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "در سرک یک‌طرفه حرکت فقط در جهت فلش است.",
                         ps: "په یو طرفه سړک تګ یوازې د غشي په لوري دی.",
-                        de: "Nur in Pfeilrichtung fahren.",
-                        en: "Only drive in the direction of the arrow."
+                        de: "Nur in Pfeilrichtung fahren."
                     }
                 },
                 {
@@ -2625,20 +2460,18 @@
                     text: {
                         fa: "در سرک مخصوص موتر (Kraftfahrstraße) چه قاعده‌ای برقرار است؟",
                         ps: "د موټرو په ځانګړي سړک کې کومه قاعده ده؟",
-                        de: "Was gilt auf einer Kraftfahrstraße?",
-                        en: "What rule applies on a motor-vehicle road (Kraftfahrstraße)?"
+                        de: "Was gilt auf einer Kraftfahrstraße?"
                     },
                     opts: [
-                        { fa: "فقط وسایط بالای ۶۰ km/h مجازند؛ پیاده و بایسکیل ممنوع است.", ps: "یوازې له ۶۰ km/h چټک وسایط مجاز دي؛ پیاده او بایسکل منع دي.", de: "Nur Kfz über 60 km/h; keine Fußgänger oder Fahrräder.", en: "Only vehicles over 60 km/h; no pedestrians or cyclists." },
-                        { fa: "ورود عابر پیاده آزاد است.", ps: "د پیاده کسانو تګ ازاد دی.", de: "Fußgänger erlaubt.", en: "Pedestrians allowed." },
-                        { fa: "دور زدن در میان سرک مجاز است.", ps: "په منځ کې دور وهل مجاز دي.", de: "Wenden erlaubt.", en: "U-turns allowed." }
+                        { fa: "فقط وسایط بالای ۶۰ km/h مجازند؛ پیاده و بایسکیل ممنوع است.", ps: "یوازې له ۶۰ km/h چټک وسایط مجاز دي؛ پیاده او بایسکل منع دي.", de: "Nur Kfz über 60 km/h; keine Fußgänger oder Fahrräder." },
+                        { fa: "ورود عابر پیاده آزاد است.", ps: "د پیاده کسانو تګ ازاد دی.", de: "Fußgänger erlaubt." },
+                        { fa: "دور زدن در میان سرک مجاز است.", ps: "په منځ کې دور وهل مجاز دي.", de: "Wenden erlaubt." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "قوانین سرک مخصوص موتر شبیه اتوبان است.",
                         ps: "د دې سړک قوانین د اتوبان په څېر دي.",
-                        de: "Ähnliche Regeln wie auf der Autobahn.",
-                        en: "Rules are similar to the Autobahn."
+                        de: "Ähnliche Regeln wie auf der Autobahn."
                     }
                 },
                 {
@@ -2647,20 +2480,18 @@
                     text: {
                         fa: "حداقل قانونی عمق آج تایر موتر سواری چقدر است؟",
                         ps: "د موټر د ټایرونو د ګل لږ تر لږه قانوني ژوروالی څومره دی؟",
-                        de: "Mindestprofiltiefe bei Pkw-Reifen?",
-                        en: "What is the legal minimum tread depth for car tires?"
+                        de: "Mindestprofiltiefe bei Pkw-Reifen?"
                     },
                     opts: [
-                        { fa: "۱.۶ میلی‌متر", ps: "۱.۶ ملي متره", de: "1,6 mm", en: "1.6 mm" },
-                        { fa: "۰.۵ میلی‌متر", ps: "۰.۵ ملي متره", de: "0,5 mm", en: "0.5 mm" },
-                        { fa: "۵ میلی‌متر", ps: "۵ ملي متره", de: "5 mm", en: "5 mm" }
+                        { fa: "۱.۶ میلی‌متر", ps: "۱.۶ ملي متره", de: "1,6 mm" },
+                        { fa: "۰.۵ میلی‌متر", ps: "۰.۵ ملي متره", de: "0,5 mm" },
+                        { fa: "۵ میلی‌متر", ps: "۵ ملي متره", de: "5 mm" }
                     ],
                     correct: [0],
                     exp: {
                         fa: "حداقل عمق آج تایر در آلمان ۱.۶ میلی‌متر است.",
                         ps: "قانوني حد ۱.۶ ملي متره دی.",
-                        de: "Gesetzliches Minimum: 1,6 mm.",
-                        en: "Legal minimum tread depth is 1.6 mm."
+                        de: "Gesetzliches Minimum: 1,6 mm."
                     }
                 },
                 {
@@ -2669,20 +2500,18 @@
                     text: {
                         fa: "تابلوی عبور حیوانات وحشی (Wildwechsel) به چه معناست؟",
                         ps: "د وحشي حیواناتو د تېرېدو لوحه څه معنی لري؟",
-                        de: "Was bedeutet Wildwechsel?",
-                        en: "What does the Wildwechsel (wild animals) sign mean?"
+                        de: "Was bedeutet Wildwechsel?"
                     },
                     opts: [
-                        { fa: "احتمال عبور حیوانات؛ سرعت را کم کرده و آماده ترمز باش.", ps: "د حیواناتو د تېرېدو احتمال؛ سرعت کم کړئ.", de: "Mögliches Wild auf der Fahrbahn; Tempo anpassen.", en: "Possible wild animals crossing; reduce speed and stay alert." },
-                        { fa: "شکار در سرک آزاد است.", ps: "پر سړک ښکار ازاد دی.", de: "Jagen auf der Straße erlaubt.", en: "Hunting on road allowed." },
-                        { fa: "فقط در تابستان رخ می‌دهد.", ps: "یوازې په اوړي کې وي.", de: "Nur im Sommer.", en: "Only in summer." }
+                        { fa: "احتمال عبور حیوانات؛ سرعت را کم کرده و آماده ترمز باش.", ps: "د حیواناتو د تېرېدو احتمال؛ سرعت کم کړئ.", de: "Mögliches Wild auf der Fahrbahn; Tempo anpassen." },
+                        { fa: "شکار در سرک آزاد است.", ps: "پر سړک ښکار ازاد دی.", de: "Jagen auf der Straße erlaubt." },
+                        { fa: "فقط در تابستان رخ می‌دهد.", ps: "یوازې په اوړي کې وي.", de: "Nur im Sommer." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "در محل Wildwechsel سرعت را کم کنید و حواس‌تان جمع باشد.",
                         ps: "سرعت کم کړئ او ځیر اوسئ.",
-                        de: "Geschwindigkeit anpassen und aufmerksam sein.",
-                        en: "Adjust speed and watch for crossing animals."
+                        de: "Geschwindigkeit anpassen und aufmerksam sein."
                     }
                 },
                 {
@@ -2691,20 +2520,18 @@
                     text: {
                         fa: "قانون زیپ‌مانند (Reißverschlussverfahren) در زمان بسته شدن یک خط چطور کار می‌کند؟",
                         ps: "د زیپ قانون د یو لین د بندېدو پر مهال څنګه کار کوي؟",
-                        de: "Wie funktioniert das Reißverschlussverfahren?",
-                        en: "How does the zipper merge (Reißverschlussverfahren) work?"
+                        de: "Wie funktioniert das Reißverschlussverfahren?"
                     },
                     opts: [
-                        { fa: "تا انتهای خط ادامه می‌دهید و به نوبت یک‌به‌یک وارد خط باز می‌شوید.", ps: "د لین تر پایه ځئ او په نوبت یو په یو خلاص لین ته ننوځئ.", de: "Bis zum Ende vorfahren und abwechselnd einfädeln.", en: "Drive up to the merge point and alternate one-by-one." },
-                        { fa: "خیلی زودتر در خط باقی‌مانده می‌ایستید.", ps: "ډېر ژر په پاتې لین کې درېږئ.", de: "Frühzeitig blockieren.", en: "Stop early in the remaining lane." },
-                        { fa: "بدون نگاه کردن وارد می‌شوید.", ps: "بې له کتلو ننوځئ.", de: "Ohne Blick einfädeln.", en: "Merge without looking." }
+                        { fa: "تا انتهای خط ادامه می‌دهید و به نوبت یک‌به‌یک وارد خط باز می‌شوید.", ps: "د لین تر پایه ځئ او په نوبت یو په یو خلاص لین ته ننوځئ.", de: "Bis zum Ende vorfahren und abwechselnd einfädeln." },
+                        { fa: "خیلی زودتر در خط باقی‌مانده می‌ایستید.", ps: "ډېر ژر په پاتې لین کې درېږئ.", de: "Frühzeitig blockieren." },
+                        { fa: "بدون نگاه کردن وارد می‌شوید.", ps: "بې له کتلو ننوځئ.", de: "Ohne Blick einfädeln." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "تا آخر خط پیش بروید و به نوبت وارد خط مجاور شوید.",
                         ps: "تر پایه لاړ شئ او په نوبت داخل شئ.",
-                        de: "Bis zur Engstelle vorfahren und abwechselnd einordnen.",
-                        en: "Proceed to the end of the lane and merge alternately."
+                        de: "Bis zur Engstelle vorfahren und abwechselnd einordnen."
                     }
                 },
                 {
@@ -2713,20 +2540,18 @@
                     text: {
                         fa: "فاصله ایمنی در بیرون شهر چطور محاسبه می‌شود؟",
                         ps: "له ښار بهر د خوندي واټن قاعده څه ده؟",
-                        de: "Sicherheitsabstand außerorts?",
-                        en: "What is the rule of thumb for safe distance outside towns?"
+                        de: "Sicherheitsabstand außerorts?"
                     },
                     opts: [
-                        { fa: "حداقل نصف سرعت کیلومترشمار به متر.", ps: "لږ تر لږه د سرعت نیمایي په متر.", de: "Mindestens halber Tacho in Metern.", en: "At least half the speedometer reading in meters." },
-                        { fa: "فقط ۲ متر کافی است.", ps: "یوازې ۲ متره کافي دي.", de: "2 Meter genügen.", en: "2 meters is enough." },
-                        { fa: "فاصله مهم نیست.", ps: "واټن مهم نه دی.", de: "Abstand unwichtig.", en: "Distance doesn't matter." }
+                        { fa: "حداقل نصف سرعت کیلومترشمار به متر.", ps: "لږ تر لږه د سرعت نیمایي په متر.", de: "Mindestens halber Tacho in Metern." },
+                        { fa: "فقط ۲ متر کافی است.", ps: "یوازې ۲ متره کافي دي.", de: "2 Meter genügen." },
+                        { fa: "فاصله مهم نیست.", ps: "واټن مهم نه دی.", de: "Abstand unwichtig." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "بیرون شهر حداقل نصف سرعت به متر فاصله ایمنی نگه دارید.",
                         ps: "بهر د سرعت نیمایي په متر واټن وساتئ.",
-                        de: "Halber Tacho in Metern.",
-                        en: "Keep at least half your speed in meters."
+                        de: "Halber Tacho in Metern."
                     }
                 },
                 {
@@ -2735,20 +2560,18 @@
                     text: {
                         fa: "تابلوی «حق تقدم دادن» یعنی چه؟",
                         ps: "د «لومړیتوب ورکولو» لوحه څه معنی لري؟",
-                        de: "Was bedeutet „Vorfahrt gewähren“?",
-                        en: "What does the 'Give Way / Yield' sign mean?"
+                        de: "Was bedeutet „Vorfahrt gewähren“?"
                     },
                     opts: [
-                        { fa: "به وسایط سرک متقاطع حق تقدم می‌دهم.", ps: "د بل سړک وسایطو ته لومړیتوب ورکوم.", de: "Querverkehr hat Vorfahrt.", en: "Yield right of way to crossing traffic." },
-                        { fa: "من حق تقدم دارم.", ps: "زه لومړیتوب لرم.", de: "Ich habe Vorfahrt.", en: "I have right of way." },
-                        { fa: "بدون نگاه کردن رد می‌شوم.", ps: "بې له کتلو تېرېږم.", de: "Ohne Blick fahren.", en: "Drive through without looking." }
+                        { fa: "به وسایط سرک متقاطع حق تقدم می‌دهم.", ps: "د بل سړک وسایطو ته لومړیتوب ورکوم.", de: "Querverkehr hat Vorfahrt." },
+                        { fa: "من حق تقدم دارم.", ps: "زه لومړیتوب لرم.", de: "Ich habe Vorfahrt." },
+                        { fa: "بدون نگاه کردن رد می‌شوم.", ps: "بې له کتلو تېرېږم.", de: "Ohne Blick fahren." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "به وسایط سرک متقاطع حق تقدم بدهید.",
                         ps: "بل سړک ته لومړیتوب ورکړئ.",
-                        de: "Vorfahrt für den Querverkehr.",
-                        en: "Give right of way to crossing traffic."
+                        de: "Vorfahrt für den Querverkehr."
                     }
                 },
                 {
@@ -2757,20 +2580,18 @@
                     text: {
                         fa: "تابلوی دایره با حاشیه سرخ خالی یعنی چه؟",
                         ps: "تش سور دایره لرونکې لوحه څه معنی لري؟",
-                        de: "Was bedeutet Zeichen 250?",
-                        en: "What does Sign 250 (no vehicles of any kind) mean?"
+                        de: "Was bedeutet Zeichen 250?"
                     },
                     opts: [
-                        { fa: "عبور هر نوع وسیله نقلیه ممنوع است.", ps: "د هر ډول موټر تګ منع دی.", de: "Verbot für Fahrzeuge aller Art.", en: "All vehicles are prohibited." },
-                        { fa: "پارک رایگان است.", ps: "پارک وړیا دی.", de: "Freies Parken.", en: "Free parking." },
-                        { fa: "فقط تاکسی مجاز است.", ps: "یوازې ټکسي مجاز ده.", de: "Nur Taxis erlaubt.", en: "Only taxis allowed." }
+                        { fa: "عبور هر نوع وسیله نقلیه ممنوع است.", ps: "د هر ډول موټر تګ منع دی.", de: "Verbot für Fahrzeuge aller Art." },
+                        { fa: "پارک رایگان است.", ps: "پارک وړیا دی.", de: "Freies Parken." },
+                        { fa: "فقط تاکسی مجاز است.", ps: "یوازې ټکسي مجاز ده.", de: "Nur Taxis erlaubt." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "عبور تمام وسایط نقلیه از این مسیر ممنوع است.",
                         ps: "د ټولو وسایطو تګ منع دی.",
-                        de: "Kein Fahrzeugverkehr erlaubt.",
-                        en: "No vehicular traffic allowed."
+                        de: "Kein Fahrzeugverkehr erlaubt."
                     }
                 },
                 {
@@ -2779,20 +2600,18 @@
                     text: {
                         fa: "هنگام پیچیدن به راست یا چپ چه زمانی بیشتر مراقب بایسکیل باشید؟",
                         ps: "د ګرځېدو پر مهال کله باید بایسکل ته ډېر پام وکړئ؟",
-                        de: "Wann beim Abbiegen besonders auf Radfahrer achten?",
-                        en: "When must you pay special attention to cyclists while turning?"
+                        de: "Wann beim Abbiegen besonders auf Radfahrer achten?"
                     },
                     opts: [
-                        { fa: "همیشه؛ خصوصاً هنگام پیچیدن به راست در کنار خط بایسکیل.", ps: "تل؛ په ځانګړي ډول ښي ته د ګرځېدو پر مهال.", de: "Immer, besonders beim Rechtsabbiegen neben Radwegen.", en: "Always, especially when turning right across a cycle lane." },
-                        { fa: "فقط در روزهای تعطیل.", ps: "یوازې په رخصتیو کې.", de: "Nur an Feiertagen.", en: "Only on holidays." },
-                        { fa: "فقط اگر بایسکیل زنگ بزند.", ps: "یوازې که زنګ ووهي.", de: "Nur wenn geklingelt wird.", en: "Only if they ring a bell." }
+                        { fa: "همیشه؛ خصوصاً هنگام پیچیدن به راست در کنار خط بایسکیل.", ps: "تل؛ په ځانګړي ډول ښي ته د ګرځېدو پر مهال.", de: "Immer, besonders beim Rechtsabbiegen neben Radwegen." },
+                        { fa: "فقط در روزهای تعطیل.", ps: "یوازې په رخصتیو کې.", de: "Nur an Feiertagen." },
+                        { fa: "فقط اگر بایسکیل زنگ بزند.", ps: "یوازې که زنګ ووهي.", de: "Nur wenn geklingelt wird." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "بایسکیل‌سواران حق تقدم و مسیر خود را دارند؛ همیشه چک کنید.",
                         ps: "بایسکل ته تل پام وکړئ.",
-                        de: "Radfahrer immer prüfen.",
-                        en: "Always check for cyclists."
+                        de: "Radfahrer immer prüfen."
                     }
                 },
                 {
@@ -2801,20 +2620,18 @@
                     text: {
                         fa: "سرعت توصیه‌شده (Richtgeschwindigkeit) در اتوبان چقدر است؟",
                         ps: "په اتوبان کې سپارښت شوی سرعت څومره دی؟",
-                        de: "Richtgeschwindigkeit auf der Autobahn?",
-                        en: "What is the recommended guideline speed on the Autobahn?"
+                        de: "Richtgeschwindigkeit auf der Autobahn?"
                     },
                     opts: [
-                        { fa: "۱۳۰ کیلومتر در ساعت", ps: "په ساعت کې ۱۳۰ کیلومتره", de: "130 km/h", en: "130 km/h" },
-                        { fa: "۷۰ کیلومتر در ساعت", ps: "په ساعت کې ۷۰ کیلومتره", de: "70 km/h", en: "70 km/h" },
-                        { fa: "۲۰ کیلومتر در ساعت", ps: "په ساعت کې ۲۰ کیلومتره", de: "20 km/h", en: "20 km/h" }
+                        { fa: "۱۳۰ کیلومتر در ساعت", ps: "په ساعت کې ۱۳۰ کیلومتره", de: "130 km/h" },
+                        { fa: "۷۰ کیلومتر در ساعت", ps: "په ساعت کې ۷۰ کیلومتره", de: "70 km/h" },
+                        { fa: "۲۰ کیلومتر در ساعت", ps: "په ساعت کې ۲۰ کیلومتره", de: "20 km/h" }
                     ],
                     correct: [0],
                     exp: {
                         fa: "سرعت توصیه‌شده در اتوبان آلمان ۱۳۰ km/h است.",
                         ps: "په اتوبان کې سپارښت شوی سرعت ۱۳۰ دی.",
-                        de: "Richtgeschwindigkeit: 130 km/h.",
-                        en: "Guideline speed is 130 km/h."
+                        de: "Richtgeschwindigkeit: 130 km/h."
                     }
                 },
                 {
@@ -2823,20 +2640,18 @@
                     text: {
                         fa: "سرعت قدم زدن (Schrittgeschwindigkeit) در کوچه بازی یعنی چه؟",
                         ps: "د لوبو په کوڅه کې د قدم وهلو سرعت څه معنی لري؟",
-                        de: "Was ist Schrittgeschwindigkeit?",
-                        en: "What does walking pace (Schrittgeschwindigkeit) mean in a play street?"
+                        de: "Was ist Schrittgeschwindigkeit?"
                     },
                     opts: [
-                        { fa: "سرعت بسیار آرام حدود ۴ تا ۷ کیلومتر در ساعت (هم‌گام عابر پیاده).", ps: "ډېر ورو سرعت شاوخوا ۴ تر ۷ کیلومتره په ساعت کې.", de: "Sehr langsames Tempo (ca. 4–7 km/h) wie Fußgänger.", en: "Very slow speed (around 4–7 km/h) matching pedestrians." },
-                        { fa: "۵۰ کیلومتر در ساعت.", ps: "۵۰ کیلومتره په ساعت کې.", de: "50 km/h.", en: "50 km/h." },
-                        { fa: "۸۰ کیلومتر در ساعت.", ps: "۸۰ کیلومتره په ساعت کې.", de: "80 km/h.", en: "80 km/h." }
+                        { fa: "سرعت بسیار آرام حدود ۴ تا ۷ کیلومتر در ساعت (هم‌گام عابر پیاده).", ps: "ډېر ورو سرعت شاوخوا ۴ تر ۷ کیلومتره په ساعت کې.", de: "Sehr langsames Tempo (ca. 4–7 km/h) wie Fußgänger." },
+                        { fa: "۵۰ کیلومتر در ساعت.", ps: "۵۰ کیلومتره په ساعت کې.", de: "50 km/h." },
+                        { fa: "۸۰ کیلومتر در ساعت.", ps: "۸۰ کیلومتره په ساعت کې.", de: "80 km/h." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "در Spielstraße باید بسیار آرام و هم‌گام عابر حرکت کنید.",
                         ps: "ډېر ورو حرکت وکړئ.",
-                        de: "Sehr langsam fahren, Rücksicht auf Spielende.",
-                        en: "Drive very slowly with care for children/pedestrians."
+                        de: "Sehr langsam fahren, Rücksicht auf Spielende."
                     }
                 },
                 {
@@ -2845,20 +2660,18 @@
                     text: {
                         fa: "در زمان یخ‌بندان یا برف چطور می‌رانید؟",
                         ps: "د یخ یا واورې پر مهال څنګه موټر چلوئ؟",
-                        de: "Verhalten bei Schnee und Glätte?",
-                        en: "How do you drive on ice or snow?"
+                        de: "Verhalten bei Schnee und Glätte?"
                     },
                     opts: [
-                        { fa: "آرام، با فاصله زیاد و بدون حرکات ناگهانی فرمان یا ترمز.", ps: "ورو، په ډېر واټن او بې ناڅاپي بریک یا ګیر.", de: "Langsam, großer Abstand, sanft lenken und bremsen.", en: "Slowly, extra distance, and gentle steering/braking." },
-                        { fa: "با سرعت بالا تا زودتر برسید.", ps: "په لوړ سرعت ترڅو ژر ورسېږئ.", de: "Schnell fahren.", en: "Drive fast to get through sooner." },
-                        { fa: "ترمز ناگهانی در پیچ‌ها.", ps: "په ګرځېدو کې ناڅاپي بریک.", de: "Stark bremsen in Kurven.", en: "Brake hard in curves." }
+                        { fa: "آرام، با فاصله زیاد و بدون حرکات ناگهانی فرمان یا ترمز.", ps: "ورو، په ډېر واټن او بې ناڅاپي بریک یا ګیر.", de: "Langsam, großer Abstand, sanft lenken und bremsen." },
+                        { fa: "با سرعت بالا تا زودتر برسید.", ps: "په لوړ سرعت ترڅو ژر ورسېږئ.", de: "Schnell fahren." },
+                        { fa: "ترمز ناگهانی در پیچ‌ها.", ps: "په ګرځېدو کې ناڅاپي بریک.", de: "Stark bremsen in Kurven." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "در یخ و برف نرمی و فاصله ایمنی از سر خوردن جلوگیری می‌کند.",
                         ps: "په یخ او واوره کې ورو او محتاط اوسئ.",
-                        de: "Sanftes Fahren und Abstand verhindern Rutschen.",
-                        en: "Smooth controls and extra distance prevent skidding."
+                        de: "Sanftes Fahren und Abstand verhindern Rutschen."
                     }
                 },
                 {
@@ -2867,20 +2680,18 @@
                     text: {
                         fa: "وقتی سرک جلوی شما کاملاً باز و روشن است، چه می‌کنید؟",
                         ps: "کله چې مخامخ سړک خلاص او روښانه وي، څه کوئ؟",
-                        de: "Bei freier, übersichtlicher Straße weiterfahren?",
-                        en: "What do you do when the road ahead is clear and visible?"
+                        de: "Bei freier, übersichtlicher Straße weiterfahren?"
                     },
                     opts: [
-                        { fa: "با اطمینان و سرعت مناسب و مجاز به حرکت ادامه می‌دهم.", ps: "په ډاډه زړه او مناسب مجاز سرعت حرکت ته دوام ورکوم.", de: "Flüssig und sicher mit angepasster Geschwindigkeit weiterfahren.", en: "Continue smoothly and safely at an appropriate legal speed." },
-                        { fa: "بدون دلیل در وسط سرک می‌ایستم.", ps: "بې دلیله د سړک په منځ کې درېږم.", de: "Grundlos mitten auf der Straße anhalten.", en: "Stop randomly in the middle of the road." },
-                        { fa: "چشم‌هایم را می‌بندم.", ps: "سترګې پټوم.", de: "Augen schließen.", en: "Close your eyes." }
+                        { fa: "با اطمینان و سرعت مناسب و مجاز به حرکت ادامه می‌دهم.", ps: "په ډاډه زړه او مناسب مجاز سرعت حرکت ته دوام ورکوم.", de: "Flüssig und sicher mit angepasster Geschwindigkeit weiterfahren." },
+                        { fa: "بدون دلیل در وسط سرک می‌ایستم.", ps: "بې دلیله د سړک په منځ کې درېږم.", de: "Grundlos mitten auf der Straße anhalten." },
+                        { fa: "چشم‌هایم را می‌بندم.", ps: "سترګې پټوم.", de: "Augen schließen." }
                     ],
                     correct: [0],
                     exp: {
                         fa: "در راه باز با رعایت قوانین و سرعت مجاز روان ادامه دهید.",
                         ps: "په خلاصه لاره کې په ډاډ او مناسب سرعت دوام ورکړئ.",
-                        de: "Bei freier Fahrt zügig und sicher weiterfahren.",
-                        en: "Proceed safely and smoothly within the speed limit."
+                        de: "Bei freier Fahrt zügig und sicher weiterfahren."
                     }
                 }
             ];
@@ -2890,161 +2701,145 @@
                 {
                     id: "speed",
                     deTerm: "Geschwindigkeit & Sicherheitsabstand",
-                    title: { fa: "سرعت‌ها و فاصله ایمنی", ps: "سرعتونه او خوندي واټن", de: "Geschwindigkeit & Abstand", en: "Speed & Safe Distance" },
+                    title: { fa: "سرعت‌ها و فاصله ایمنی", ps: "سرعتونه او خوندي واټن", de: "Geschwindigkeit & Abstand" },
                     body: {
                         fa: "درون شهر: ۵۰ km/h | بیرون شهر: ۱۰۰ km/h | کوچه بازی: سرعت قدم زدن | اتوبان: سرعت توصیه‌شده ۱۳۰ km/h. فاصله ایمنی بیرون شهر: حداقل نصف سرعت به متر.",
                         ps: "په ښار کې: ۵۰ km/h | بهر: ۱۰۰ km/h | د لوبو کوڅه: د قدم وهلو سرعت | اتوبان: سپارښت شوی سرعت ۱۳۰ km/h. خوندي واټن: د سرعت نیمایي په متر.",
-                        de: "Innerorts 50 km/h, außerorts 100 km/h, Spielstraße Schrittgeschwindigkeit, Autobahn Richtgeschwindigkeit 130 km/h.",
-                        en: "In town: 50 km/h | Rural roads: 100 km/h | Play street: walking pace | Autobahn guideline: 130 km/h. Rural safe gap: at least half speed in meters."
+                        de: "Innerorts 50 km/h, außerorts 100 km/h, Spielstraße Schrittgeschwindigkeit, Autobahn Richtgeschwindigkeit 130 km/h."
                     },
                     fix: {
                         fa: "حل مشکل: تابلوهای محدودیت سرعت و تابلوهای اضافی را با دقت بخوانید.",
                         ps: "د ستونزې حل: د سرعت لوحې او اضافي لوحې په دقت ولولئ.",
-                        de: "Lösung: Geschwindigkeits- und Zusatzschilder immer mitlesen.",
-                        en: "Fix: Read speed signs together with supplemental panels."
+                        de: "Lösung: Geschwindigkeits- und Zusatzschilder immer mitlesen."
                     }
                 },
                 {
                     id: "roads",
                     deTerm: "Autobahn, Kraftfahrstraße, Einbahnstraße & Kreisverkehr",
-                    title: { fa: "جاده‌ها و انواع سرک‌ها", ps: "سړکونه او د لارو ډولونه", de: "Straßenarten & Wege", en: "Roads & Traffic Routes" },
+                    title: { fa: "جاده‌ها و انواع سرک‌ها", ps: "سړکونه او د لارو ډولونه", de: "Straßenarten & Wege" },
                     body: {
                         fa: "اتوبان و سرک مخصوص موتر فقط برای وسایط بالای ۶۰ km/h است؛ دور زدن و دنده عقب ممنوع. سرک یک‌طرفه: حرکت فقط در جهت فلش. میدان: داخل میدان حق تقدم دارد.",
                         ps: "اتوبان او د موټرو سړک یوازې له ۶۰ km/h چټکو وسایطو لپاره دي؛ دور وهل او شاته تلل منع دي. یو طرفه سړک کې د غشي په لوري تګ سم دی.",
-                        de: "Autobahn & Kraftfahrstraße nur für Kfz über 60 km/h; kein Wenden/Rückwärtsfahren. Einbahnstraße: Pfeilrichtung. Kreisverkehr: Vorfahrt im Kreis.",
-                        en: "Autobahn & motor-vehicle roads are for >60 km/h vehicles only; no reversing or U-turns. One-way: follow arrow. Roundabout: inside has priority."
+                        de: "Autobahn & Kraftfahrstraße nur für Kfz über 60 km/h; kein Wenden/Rückwärtsfahren. Einbahnstraße: Pfeilrichtung. Kreisverkehr: Vorfahrt im Kreis."
                     },
                     fix: {
                         fa: "حل مشکل: هنگام خروج از میدان اشاره راست بزنید؛ هنگام ورود اشاره نزنید.",
                         ps: "د ستونزې حل: له ګولایي د وتلو پر مهال ښۍ اشاره ووهئ.",
-                        de: "Lösung: Beim Ausfahren aus dem Kreisverkehr rechts blinken.",
-                        en: "Fix: Signal right when exiting a roundabout."
+                        de: "Lösung: Beim Ausfahren aus dem Kreisverkehr rechts blinken."
                     }
                 },
                 {
                     id: "signals",
                     deTerm: "Polizei, Ampeln, Verkehrszeichen & Rechts vor Links",
-                    title: { fa: "اشاره‌ها، چراغ‌های راهنمایی و اولویت‌ها", ps: "اشارې، څراغونه او لومړیتوبونه", de: "Signale, Ampeln & Vorrang", en: "Signals, Lights & Priority" },
+                    title: { fa: "اشاره‌ها، چراغ‌های راهنمایی و اولویت‌ها", ps: "اشارې، څراغونه او لومړیتوبونه", de: "Signale, Ampeln & Vorrang" },
                     body: {
                         fa: "اولویت از بالا به پایین: ۱) پولیس، ۲) چراغ راهنمایی، ۳) تابلوها، ۴) قانون دست راست. چراغ سرخ = ایست کامل؛ زرد ثابت = آماده ایست؛ سبز = عبور با احتیاط.",
                         ps: "لومړیتوب: ۱) پولیس، ۲) څراغ، ۳) لوحې، ۴) د ښي لاس قانون. سور = بشپړ درېدل؛ ژېړ = د درېدو تیاری؛ شین = تګ.",
-                        de: "Rangfolge: 1) Polizei, 2) Ampel, 3) Schilder, 4) Rechts vor Links. Rot = Halt, Gelb = vorbereiten, Grün = fahren.",
-                        en: "Priority order: 1) Police, 2) Traffic lights, 3) Signs, 4) Right-before-left. Red = full stop, Yellow = prepare to stop, Green = proceed."
+                        de: "Rangfolge: 1) Polizei, 2) Ampel, 3) Schilder, 4) Rechts vor Links. Rot = Halt, Gelb = vorbereiten, Grün = fahren."
                     },
                     fix: {
                         fa: "حل مشکل: در علامت فلش سبز کنار چراغ سرخ، اول کاملاً توقف کنید و بعد به راست بپیچید.",
                         ps: "د ستونزې حل: د شنه غشي په لوحه کې لومړی بشپړ ودرېږئ او بیا ښي ته وګرځئ.",
-                        de: "Lösung: Am Grünpfeil zuerst vollständig anhalten.",
-                        en: "Fix: Always stop completely first at a green arrow sign."
+                        de: "Lösung: Am Grünpfeil zuerst vollständig anhalten."
                     }
                 },
                 {
                     id: "parking",
                     deTerm: "Halten & Parken",
-                    title: { fa: "توقف و پارک کردن", ps: "درېدل او پارک کول", de: "Halten & Parken", en: "Stopping & Parking" },
+                    title: { fa: "توقف و پارک کردن", ps: "درېدل او پارک کول", de: "Halten & Parken" },
                     body: {
                         fa: "توقف مطلقاً ممنوع: ایستادن روی سرک ممنوع. توقف محدود: تا ۳ دقیقه توقف مجاز ولی پارک ممنوع. ۵ متر قبل و بعد از چهارراهی و خط عابر پارک ممنوع است.",
                         ps: "مطلق درېدل منع دي. محدود درېدل کې تر ۳ دقیقو درېدل شته خو پارک نه. د څلورلارې او پیاده کرښې ۵ متره مخکې او وروسته پارک منع دی.",
-                        de: "Absolutes Haltverbot: kein Halten. Eingeschränktes Haltverbot: bis 3 Min. Halten, kein Parken. 5 m vor/nach Kreuzungen & Zebrastreifen kein Parken.",
-                        en: "No stopping allowed at all on total-stop zones; up to 3 min stop allowed in restricted zones (no parking). No parking within 5 m of junctions/crosswalks."
+                        de: "Absolutes Haltverbot: kein Halten. Eingeschränktes Haltverbot: bis 3 Min. Halten, kein Parken. 5 m vor/nach Kreuzungen & Zebrastreifen kein Parken."
                     },
                     fix: {
                         fa: "حل مشکل: قبل از باز کردن درِ موتر، آینه و نقطه کور را ببینید تا بایسکیل‌سوار آسیب نبیند.",
                         ps: "د ستونزې حل: د دروازې خلاصولو مخکې هنداره او شاته وګورئ.",
-                        de: "Lösung: Vor dem Türöffnen immer auf Radfahrer achten.",
-                        en: "Fix: Check mirrors and blind spot before opening your door."
+                        de: "Lösung: Vor dem Türöffnen immer auf Radfahrer achten."
                     }
                 },
                 {
                     id: "flow",
                     deTerm: "Weiterfahren, Überholen & Reißverschluss",
-                    title: { fa: "ادامه دادن، سبقت و جریان ترافیک", ps: "دوام ورکول، سبقت او د تګ بهیر", de: "Weiterfahren & Überholen", en: "Continuing & Overtaking" },
+                    title: { fa: "ادامه دادن، سبقت و جریان ترافیک", ps: "دوام ورکول، سبقت او د تګ بهیر", de: "Weiterfahren & Überholen" },
                     body: {
                         fa: "وقتی مسیر امن و باز است، با سرعت مناسب ادامه دهید. پیش از سبقت آینه و شانه را چک کنید، اشاره بزنید و با فاصله ایمنی سبقت بگیرید.",
                         ps: "چې لاره خلاصه وي، په مناسب سرعت مخکې لاړ شئ. د سبقت مخکې هنداره او شانه وګورئ، اشاره ووهئ او په خوندي واټن سبقت واخلئ.",
-                        de: "Bei freier Fahrt zügig weiterfahren. Vor dem Überholen Spiegel, Schulterblick und Blinker nutzen.",
-                        en: "Proceed smoothly when the road is clear. Before overtaking, check mirrors and blind spot, signal, and keep safe clearance."
+                        de: "Bei freier Fahrt zügig weiterfahren. Vor dem Überholen Spiegel, Schulterblick und Blinker nutzen."
                     },
                     fix: {
                         fa: "حل مشکل: در پیچ‌ها، سر بالایی بدون دید و خط عابر پیاده سبقت نگیرید.",
                         ps: "د ستونزې حل: په ګرځېدو او پیاده کرښه کې سبقت مه وهئ.",
-                        de: "Lösung: In Kurven, Kuppen und am Zebrastreifen nicht überholen.",
-                        en: "Fix: Do not overtake on bends, hill crests, or crosswalks."
+                        de: "Lösung: In Kurven, Kuppen und am Zebrastreifen nicht überholen."
                     }
                 },
                 {
                     id: "vehicles",
                     deTerm: "Pkw, Fahrrad, Motorrad & Fahrzeugtechnik",
-                    title: { fa: "موتر، بایسکیل، موترسایکل و مسائل تخنیکی", ps: "موټر، بایسکل، موټرسایکل او تخنیک", de: "Pkw, Rad, Motorrad & Technik", en: "Cars, Bikes, Motorcycles & Tech" },
+                    title: { fa: "موتر، بایسکیل، موترسایکل و مسائل تخنیکی", ps: "موټر، بایسکل، موټرسایکل او تخنیک", de: "Pkw, Rad, Motorrad & Technik" },
                     body: {
                         fa: "حداقل عمق آج تایر ۱.۶ mm است. هنگام سبقت از بایسکیل و موترسایکل در شهر ۱.۵ متر و بیرون شهر ۲ متر فاصله جانبی نگهدارید.",
                         ps: "د ټایر لږ تر لږه حد ۱.۶ mm دی. له بایسکل او موټرسایکل څخه د سبقت پر مهال په ښار کې ۱.۵ متر او بهر ۲ متره واټن وساتئ.",
-                        de: "Mindestprofiltiefe 1,6 mm. Seitenabstand zu Rad/Motorrad: 1,5 m innerorts, 2 m außerorts.",
-                        en: "Minimum tire tread depth is 1.6 mm. Keep at least 1.5 m (in town) and 2 m (outside town) when passing cyclists/motorcycles."
+                        de: "Mindestprofiltiefe 1,6 mm. Seitenabstand zu Rad/Motorrad: 1,5 m innerorts, 2 m außerorts."
                     },
                     fix: {
                         fa: "حل مشکل: چراغ‌ها، برف‌پاک‌کن، مایع شیشه‌شوی و فشار تایرها را همیشه سالم نگهدارید.",
                         ps: "د ستونزې حل: څراغونه، وایپرونه او ټایرونه تل سالم وساتئ.",
-                        de: "Lösung: Beleuchtung, Wischer und Reifendruck regelmäßig prüfen.",
-                        en: "Fix: Regularly check lights, wipers, washer fluid, and tire pressure."
+                        de: "Lösung: Beleuchtung, Wischer und Reifendruck regelmäßig prüfen."
                     }
                 },
                 {
                     id: "practical",
                     deTerm: "Praktische Fahrprüfung",
-                    title: { fa: "آمادگی برای امتحان عملی", ps: "د عملي ازموینې تیاری", de: "Praktische Prüfung", en: "Practical Driving Exam" },
+                    title: { fa: "آمادگی برای امتحان عملی", ps: "د عملي ازموینې تیاری", de: "Praktische Prüfung" },
                     body: {
                         fa: "در امتحان عملی ۴۵ دقیقه رانندگی انجام می‌شود: حرکت در شهر، اتوبان یا جاده بیرون شهر، پارک کردن و مانورهای ایمنی.",
                         ps: "په عملي ازموینه کې ۴۵ دقیقې موټر چلول دي: ښار، اتوبان یا بهر سړک، پارک کول او خوندي حرکتونه.",
-                        de: "45 Minuten Prüfungsfahrt: Innerorts, Außerorts/Autobahn, Parken und Grundfahraufgaben.",
-                        en: "45-minute practical test covering city driving, rural/Autobahn roads, parking, and safety maneuvers."
+                        de: "45 Minuten Prüfungsfahrt: Innerorts, Außerorts/Autobahn, Parken und Grundfahraufgaben."
                     },
                     fix: {
                         fa: "حل مشکل: قبل از حرکت صندلی و آینه‌ها را تنظیم کنید و در هر تغییر مسیر نگاه شانه بزنید.",
                         ps: "د ستونزې حل: د حرکت مخکې څوکۍ او هندارې سمې کړئ او د اوږې لید مه هېروئ.",
-                        de: "Lösung: Sitz/Spiegel einstellen und Schulterblick konsequent ausführen.",
-                        en: "Fix: Adjust seat and mirrors first and do shoulder checks on every lane change/turn."
+                        de: "Lösung: Sitz/Spiegel einstellen und Schulterblick konsequent ausführen."
                     }
                 },
                 {
                     id: "solver",
                     deTerm: "Problemlöser für Prüfungen",
-                    title: { fa: "حل مشکلات پرتکرار شاگردان در امتحان", ps: "په ازموینو کې د ستونزو حل", de: "Problemlöser für Lernende", en: "Exam Problem Solver" },
+                    title: { fa: "حل مشکلات پرتکرار شاگردان در امتحان", ps: "په ازموینو کې د ستونزو حل", de: "Problemlöser für Lernende" },
                     body: {
                         fa: "سوالات را آرام بخوانید، گزینه‌ها را با دقت مقایسه کنید و از ویدیوهای کوتاه و تابلوها کمک بگیرید.",
                         ps: "پوښتنې په ارامۍ ولولئ، ځوابونه پرتله کړئ او له لنډو ویډیوګانو او لوحو ګټه واخلئ.",
-                        de: "Fragen ruhig lesen, Antworten einzeln prüfen und Regeln anwenden.",
-                        en: "Read questions calmly, compare options carefully, and practice with the linked shorts and signs."
+                        de: "Fragen ruhig lesen, Antworten einzeln prüfen und Regeln anwenden."
                     },
                     fix: {
                         fa: "راه‌حل: در حالت شک، همیشه ایمنی و حق تقدم را اولویت بدهید.",
                         ps: "د ستونزې حل: د شک په وخت کې خوندیتوب او لومړیتوب ته پام وکړئ.",
-                        de: "Lösung: Im Zweifel Sicherheit und Vorfahrtsregeln priorisieren.",
-                        en: "Fix: When in doubt, prioritize safety and right-of-way rules."
+                        de: "Lösung: Im Zweifel Sicherheit und Vorfahrtsregeln priorisieren."
                     }
                 }
             ];
 
             // ==================== 6. 18 TRAFFIC SIGNS ====================
             var SIGNS = [
-                { id: "s1", cat: "priority", code: "Zeichen 206", svg: SVG.stop, de: "Halt! Vorfahrt gewähren (STOP)", name: { fa: "تابلوی ایست کامل (STOP)", ps: "د بشپړ درېدو لوحه (STOP)", de: "Stoppschild", en: "STOP Sign" }, desc: { fa: "توقف کامل در خط ایست اجباری است.", ps: "پر کرښه بشپړ درېدل حتمي دي.", de: "Vollständiges Anhalten Pflicht.", en: "Full stop at stop line mandatory." } },
-                { id: "s2", cat: "priority", code: "Zeichen 205", svg: SVG.yield, de: "Vorfahrt gewähren", name: { fa: "حق تقدم دادن", ps: "لومړیتوب ورکول", de: "Vorfahrt gewähren", en: "Give Way / Yield" }, desc: { fa: "به وسایط سرک متقاطع حق تقدم بدهید.", ps: "بل سړک ته لومړیتوب ورکړئ.", de: "Dem Querverkehr Vorfahrt gewähren.", en: "Yield to crossing traffic." } },
-                { id: "s3", cat: "priority", code: "Zeichen 306", svg: SVG.priorityRoad, de: "Vorfahrtstraße", name: { fa: "سرک اصلی", ps: "اصلي سړک", de: "Vorfahrtstraße", en: "Priority Road" }, desc: { fa: "در تقاطع‌های بعدی حق تقدم با شما است.", ps: "په راتلونکو څلورلارو کې لومړیتوب ستاسو دی.", de: "Vorfahrt auf dieser Straße.", en: "You have right of way along this road." } },
-                { id: "s4", cat: "priority", code: "Zeichen 330.1", svg: SVG.autobahn, de: "Autobahn", name: { fa: "شروع اتوبان", ps: "د اتوبان پیل", de: "Autobahn", en: "Autobahn Start" }, desc: { fa: "فقط وسایط بالای ۶۰ km/h مجازند.", ps: "یوازې له ۶۰ km/h چټک وسایط مجاز دي.", de: "Nur Kfz über 60 km/h.", en: "Only vehicles >60 km/h allowed." } },
-                { id: "s5", cat: "priority", code: "Zeichen 331.1", svg: SVG.kraftfahr, de: "Kraftfahrstraße", name: { fa: "سرک مخصوص موتر", ps: "د موټرو ځانګړی سړک", de: "Kraftfahrstraße", en: "Motor-Vehicle Road" }, desc: { fa: "مخصوص وسایط بالای ۶۰ km/h.", ps: "له ۶۰ km/h چټکو موټرو لپاره.", de: "Nur Kfz über 60 km/h.", en: "Only motor vehicles >60 km/h." } },
-                { id: "s6", cat: "priority", code: "Zeichen 350", svg: SVG.zebra, de: "Fußgängerüberweg", name: { fa: "خط عابر پیاده", ps: "د پیاده تګ کرښه", de: "Fußgängerüberweg", en: "Pedestrian Crosswalk" }, desc: { fa: "حق تقدم با عابر و سبقت ممنوع.", ps: "پیاده کس لومړیتوب لري او سبقت منع دی.", de: "Vorrang für Fußgänger.", en: "Pedestrians have priority; no overtaking." } },
-                { id: "s7", cat: "priority", code: "Zeichen 220", svg: SVG.oneWay, de: "Einbahnstraße", name: { fa: "سرک یک‌طرفه", ps: "یو طرفه سړک", de: "Einbahnstraße", en: "One-Way Street" }, desc: { fa: "حرکت فقط در جهت فلش.", ps: "تګ یوازې د غشي په لوري.", de: "Fahrt nur in Pfeilrichtung.", en: "Drive only in arrow direction." } },
-                { id: "s8", cat: "danger", code: "Zeichen 123", svg: SVG.baustelle, de: "Arbeitsstelle", name: { fa: "خطر کار در سرک", ps: "پر سړک د کار خطر", de: "Arbeitsstelle", en: "Road Works" }, desc: { fa: "سرعت کم کنید و محتاط باشید.", ps: "سرعت کم کړئ او محتاط اوسئ.", de: "Vorsicht Bauarbeiten.", en: "Slow down and watch for road work." } },
-                { id: "s9", cat: "danger", code: "Zeichen 114", svg: SVG.slippery, de: "Schleuder- oder Rutschgefahr", name: { fa: "خطر لغزندگی", ps: "د ښویېدو خطر", de: "Schleudergefahr", en: "Slippery Road" }, desc: { fa: "در لغزندگی آرام برانید.", ps: "په ښویېدونکې لاره ورو لاړ شئ.", de: "Rutschgefahr.", en: "Drive carefully on slippery surface." } },
-                { id: "s10", cat: "danger", code: "Zeichen 142", svg: SVG.deer, de: "Wildwechsel", name: { fa: "عبور حیوانات وحشی", ps: "د حیواناتو د تېرېدو خطر", de: "Wildwechsel", en: "Wild Animals" }, desc: { fa: "احتمال عبور حیوانات.", ps: "د حیواناتو د راوتلو احتمال.", de: "Vorsicht Wildwechsel.", en: "Watch for wild animals crossing." } },
-                { id: "s11", cat: "prohibition", code: "Zeichen 250", svg: SVG.noVehicles, de: "Verbot für Fahrzeuge aller Art", name: { fa: "عبور وسایط ممنوع", ps: "د وسایطو تګ منع دی", de: "Verbot für Fahrzeuge aller Art", en: "No Vehicles" }, desc: { fa: "عبور تمام وسایط ممنوع است.", ps: "د ټولو وسایطو تګ منع دی.", de: "Für alle Fahrzeuge verboten.", en: "All vehicles prohibited." } },
-                { id: "s12", cat: "prohibition", code: "Zeichen 267", svg: SVG.noEntry, de: "Verbot der Einfahrt", name: { fa: "ورود ممنوع", ps: "ننوتل منع دي", de: "Verbot der Einfahrt", en: "No Entry" }, desc: { fa: "ورود از این جهت ممنوع است.", ps: "له دې لوري ننوتل منع دي.", de: "Einfahrt verboten.", en: "Entry prohibited from this direction." } },
-                { id: "s13", cat: "prohibition", code: "Zeichen 274-30", svg: SVG.speed30, de: "Höchstgeschwindigkeit 30", name: { fa: "حداکثر سرعت ۳۰ km/h", ps: "اعظمي سرعت ۳۰ km/h", de: "Höchstgeschwindigkeit 30", en: "Speed Limit 30" }, desc: { fa: "حداکثر سرعت ۳۰ km/h.", ps: "اعظمي سرعت ۳۰ km/h.", de: "Maximal 30 km/h.", en: "Maximum speed 30 km/h." } },
-                { id: "s14", cat: "prohibition", code: "Zeichen 274-50", svg: SVG.speed50, de: "Höchstgeschwindigkeit 50", name: { fa: "حداکثر سرعت ۵۰ km/h", ps: "اعظمي سرعت ۵۰ km/h", de: "Höchstgeschwindigkeit 50", en: "Speed Limit 50" }, desc: { fa: "حداکثر سرعت ۵۰ km/h.", ps: "اعظمي سرعت ۵۰ km/h.", de: "Maximal 50 km/h.", en: "Maximum speed 50 km/h." } },
-                { id: "s15", cat: "prohibition", code: "Zeichen 274-100", svg: SVG.speed100, de: "Höchstgeschwindigkeit 100", name: { fa: "حداکثر سرعت ۱۰۰ km/h", ps: "اعظمي سرعت ۱۰۰ km/h", de: "Höchstgeschwindigkeit 100", en: "Speed Limit 100" }, desc: { fa: "حداکثر سرعت ۱۰۰ km/h.", ps: "اعظمي سرعت ۱۰۰ km/h.", de: "Maximal 100 km/h.", en: "Maximum speed 100 km/h." } },
-                { id: "s16", cat: "prohibition", code: "Zeichen 283", svg: SVG.absHalt, de: "Absolutes Haltverbot", name: { fa: "توقف مطلقاً ممنوع", ps: "مطلق درېدل منع دي", de: "Absolutes Haltverbot", en: "No Stopping" }, desc: { fa: "ایستادن روی سرک ممنوع است.", ps: "پر سړک درېدل منع دي.", de: "Kein Halten auf der Fahrbahn.", en: "No stopping on roadway." } },
-                { id: "s17", cat: "prohibition", code: "Zeichen 286", svg: SVG.limHalt, de: "Eingeschränktes Haltverbot", name: { fa: "پارک ممنوع (توقف تا ۳ دقیقه)", ps: "پارک منع (تر ۳ دقیقو درېدل)", de: "Eingeschränktes Haltverbot", en: "No Parking (3m Stop)" }, desc: { fa: "توقف تا ۳ دقیقه مجاز، پارک ممنوع.", ps: "تر ۳ دقیقو درېدل مجاز، پارک منع.", de: "Halten bis 3 Min., kein Parken.", en: "Stop up to 3 min; no parking." } },
-                { id: "s18", cat: "mandatory", code: "Zeichen 215", svg: SVG.roundabout, de: "Kreisverkehr", name: { fa: "میدان / گولایی", ps: "ګولایي", de: "Kreisverkehr", en: "Roundabout" }, desc: { fa: "هنگام خروج اشاره راست بزنید.", ps: "وتلو کې ښۍ اشاره ووهئ.", de: "Vorgeschriebene Fahrtrichtung.", en: "Signal right when exiting." } }
+                { id: "s1", cat: "priority", code: "Zeichen 206", svg: SVG.stop, de: "Halt! Vorfahrt gewähren (STOP)", name: { fa: "تابلوی ایست کامل (STOP)", ps: "د بشپړ درېدو لوحه (STOP)", de: "Stoppschild" }, desc: { fa: "توقف کامل در خط ایست اجباری است.", ps: "پر کرښه بشپړ درېدل حتمي دي.", de: "Vollständiges Anhalten Pflicht." } },
+                { id: "s2", cat: "priority", code: "Zeichen 205", svg: SVG.yield, de: "Vorfahrt gewähren", name: { fa: "حق تقدم دادن", ps: "لومړیتوب ورکول", de: "Vorfahrt gewähren" }, desc: { fa: "به وسایط سرک متقاطع حق تقدم بدهید.", ps: "بل سړک ته لومړیتوب ورکړئ.", de: "Dem Querverkehr Vorfahrt gewähren." } },
+                { id: "s3", cat: "priority", code: "Zeichen 306", svg: SVG.priorityRoad, de: "Vorfahrtstraße", name: { fa: "سرک اصلی", ps: "اصلي سړک", de: "Vorfahrtstraße" }, desc: { fa: "در تقاطع‌های بعدی حق تقدم با شما است.", ps: "په راتلونکو څلورلارو کې لومړیتوب ستاسو دی.", de: "Vorfahrt auf dieser Straße." } },
+                { id: "s4", cat: "priority", code: "Zeichen 330.1", svg: SVG.autobahn, de: "Autobahn", name: { fa: "شروع اتوبان", ps: "د اتوبان پیل", de: "Autobahn" }, desc: { fa: "فقط وسایط بالای ۶۰ km/h مجازند.", ps: "یوازې له ۶۰ km/h چټک وسایط مجاز دي.", de: "Nur Kfz über 60 km/h." } },
+                { id: "s5", cat: "priority", code: "Zeichen 331.1", svg: SVG.kraftfahr, de: "Kraftfahrstraße", name: { fa: "سرک مخصوص موتر", ps: "د موټرو ځانګړی سړک", de: "Kraftfahrstraße" }, desc: { fa: "مخصوص وسایط بالای ۶۰ km/h.", ps: "له ۶۰ km/h چټکو موټرو لپاره.", de: "Nur Kfz über 60 km/h." } },
+                { id: "s6", cat: "priority", code: "Zeichen 350", svg: SVG.zebra, de: "Fußgängerüberweg", name: { fa: "خط عابر پیاده", ps: "د پیاده تګ کرښه", de: "Fußgängerüberweg" }, desc: { fa: "حق تقدم با عابر و سبقت ممنوع.", ps: "پیاده کس لومړیتوب لري او سبقت منع دی.", de: "Vorrang für Fußgänger." } },
+                { id: "s7", cat: "priority", code: "Zeichen 220", svg: SVG.oneWay, de: "Einbahnstraße", name: { fa: "سرک یک‌طرفه", ps: "یو طرفه سړک", de: "Einbahnstraße" }, desc: { fa: "حرکت فقط در جهت فلش.", ps: "تګ یوازې د غشي په لوري.", de: "Fahrt nur in Pfeilrichtung." } },
+                { id: "s8", cat: "danger", code: "Zeichen 123", svg: SVG.baustelle, de: "Arbeitsstelle", name: { fa: "خطر کار در سرک", ps: "پر سړک د کار خطر", de: "Arbeitsstelle" }, desc: { fa: "سرعت کم کنید و محتاط باشید.", ps: "سرعت کم کړئ او محتاط اوسئ.", de: "Vorsicht Bauarbeiten." } },
+                { id: "s9", cat: "danger", code: "Zeichen 114", svg: SVG.slippery, de: "Schleuder- oder Rutschgefahr", name: { fa: "خطر لغزندگی", ps: "د ښویېدو خطر", de: "Schleudergefahr" }, desc: { fa: "در لغزندگی آرام برانید.", ps: "په ښویېدونکې لاره ورو لاړ شئ.", de: "Rutschgefahr." } },
+                { id: "s10", cat: "danger", code: "Zeichen 142", svg: SVG.deer, de: "Wildwechsel", name: { fa: "عبور حیوانات وحشی", ps: "د حیواناتو د تېرېدو خطر", de: "Wildwechsel" }, desc: { fa: "احتمال عبور حیوانات.", ps: "د حیواناتو د راوتلو احتمال.", de: "Vorsicht Wildwechsel." } },
+                { id: "s11", cat: "prohibition", code: "Zeichen 250", svg: SVG.noVehicles, de: "Verbot für Fahrzeuge aller Art", name: { fa: "عبور وسایط ممنوع", ps: "د وسایطو تګ منع دی", de: "Verbot für Fahrzeuge aller Art" }, desc: { fa: "عبور تمام وسایط ممنوع است.", ps: "د ټولو وسایطو تګ منع دی.", de: "Für alle Fahrzeuge verboten." } },
+                { id: "s12", cat: "prohibition", code: "Zeichen 267", svg: SVG.noEntry, de: "Verbot der Einfahrt", name: { fa: "ورود ممنوع", ps: "ننوتل منع دي", de: "Verbot der Einfahrt" }, desc: { fa: "ورود از این جهت ممنوع است.", ps: "له دې لوري ننوتل منع دي.", de: "Einfahrt verboten." } },
+                { id: "s13", cat: "prohibition", code: "Zeichen 274-30", svg: SVG.speed30, de: "Höchstgeschwindigkeit 30", name: { fa: "حداکثر سرعت ۳۰ km/h", ps: "اعظمي سرعت ۳۰ km/h", de: "Höchstgeschwindigkeit 30" }, desc: { fa: "حداکثر سرعت ۳۰ km/h.", ps: "اعظمي سرعت ۳۰ km/h.", de: "Maximal 30 km/h." } },
+                { id: "s14", cat: "prohibition", code: "Zeichen 274-50", svg: SVG.speed50, de: "Höchstgeschwindigkeit 50", name: { fa: "حداکثر سرعت ۵۰ km/h", ps: "اعظمي سرعت ۵۰ km/h", de: "Höchstgeschwindigkeit 50" }, desc: { fa: "حداکثر سرعت ۵۰ km/h.", ps: "اعظمي سرعت ۵۰ km/h.", de: "Maximal 50 km/h." } },
+                { id: "s15", cat: "prohibition", code: "Zeichen 274-100", svg: SVG.speed100, de: "Höchstgeschwindigkeit 100", name: { fa: "حداکثر سرعت ۱۰۰ km/h", ps: "اعظمي سرعت ۱۰۰ km/h", de: "Höchstgeschwindigkeit 100" }, desc: { fa: "حداکثر سرعت ۱۰۰ km/h.", ps: "اعظمي سرعت ۱۰۰ km/h.", de: "Maximal 100 km/h." } },
+                { id: "s16", cat: "prohibition", code: "Zeichen 283", svg: SVG.absHalt, de: "Absolutes Haltverbot", name: { fa: "توقف مطلقاً ممنوع", ps: "مطلق درېدل منع دي", de: "Absolutes Haltverbot" }, desc: { fa: "ایستادن روی سرک ممنوع است.", ps: "پر سړک درېدل منع دي.", de: "Kein Halten auf der Fahrbahn." } },
+                { id: "s17", cat: "prohibition", code: "Zeichen 286", svg: SVG.limHalt, de: "Eingeschränktes Haltverbot", name: { fa: "پارک ممنوع (توقف تا ۳ دقیقه)", ps: "پارک منع (تر ۳ دقیقو درېدل)", de: "Eingeschränktes Haltverbot" }, desc: { fa: "توقف تا ۳ دقیقه مجاز، پارک ممنوع.", ps: "تر ۳ دقیقو درېدل مجاز، پارک منع.", de: "Halten bis 3 Min., kein Parken." } },
+                { id: "s18", cat: "mandatory", code: "Zeichen 215", svg: SVG.roundabout, de: "Kreisverkehr", name: { fa: "میدان / گولایی", ps: "ګولایي", de: "Kreisverkehr" }, desc: { fa: "هنگام خروج اشاره راست بزنید.", ps: "وتلو کې ښۍ اشاره ووهئ.", de: "Vorgeschriebene Fahrtrichtung." } }
             ];
 
             // ==================== 7. APPLICATION STATE & CAR STICKER TYPEWRITER ====================
@@ -3068,8 +2863,8 @@
             };
 
             var stickerAnim = {
-                titleText: "DEUTSCHE FÜHRERSCHEIN AKADEMIE",
-                titlePos: Array.from("DEUTSCHE FÜHRERSCHEIN AKADEMIE").length,
+                titleText: "FÜHRERSCHEN AKADEME",
+                titlePos: Array.from("FÜHRERSCHEN AKADEME").length,
                 titleErasing: true,
                 titlePauseTicks: 8,
                 kingText: "KING ASAD 👑",
@@ -3078,7 +2873,7 @@
                 kingPauseTicks: 8
             };
 
-            // Very slow character-by-character erase and re-type loop driven by the car sticker (🚗)
+            // Layout-locked slow character-by-character erase and re-type loop driven by car sticker (🚗)
             function startCarStickerLoop() {
                 setInterval(function () {
                     var titleEl = document.getElementById("sticker-site-title");
@@ -3156,7 +2951,7 @@
                 document.documentElement.lang = UI[newLang].langTag;
                 document.documentElement.dir = UI[newLang].dir;
 
-                stickerAnim.titleText = "DEUTSCHE FÜHRERSCHEIN AKADEMIE";
+                stickerAnim.titleText = "FÜHRERSCHEN AKADEME";
                 stickerAnim.titlePos = Array.from(stickerAnim.titleText).length;
                 stickerAnim.titleErasing = true;
                 stickerAnim.titlePauseTicks = 6;
@@ -3173,7 +2968,7 @@
                 var akEl = document.getElementById("about-king-sticker");
                 if (akEl) akEl.textContent = stickerAnim.kingText;
 
-                ["fa", "ps", "de", "en"].forEach(function (code) {
+                ["fa", "ps", "de"].forEach(function (code) {
                     var topBtn = document.getElementById("lang-btn-" + code);
                     if (topBtn) topBtn.classList.toggle("active", code === newLang);
                 });
@@ -3254,8 +3049,6 @@
                         utter.lang = "de-DE";
                     } else if (langCode === "ps") {
                         utter.lang = "ps-AF";
-                    } else if (langCode === "en") {
-                        utter.lang = "en-US";
                     } else {
                         utter.lang = "fa-IR";
                     }
@@ -3317,11 +3110,11 @@
                 var box = document.getElementById("qb-breakdown-grid");
                 if (!box) return;
                 var items = [
-                    { fa: "حق تقدم و تقاطع: 260 سوال", ps: "لومړیتوب او څلورلارې: 260 پوښتنې", de: "Vorfahrt & Kreuzung: 260 Fragen", en: "Right of Way & Junctions: 260 Qs" },
-                    { fa: "تابلوها و اشاره‌ها: 240 سوال", ps: "لوحې او اشارې: 240 پوښتنې", de: "Schilder & Ampeln: 240 Fragen", en: "Signs & Signals: 240 Qs" },
-                    { fa: "سرعت و توقف: 210 سوال", ps: "سرعت او درېدل: 210 پوښتنې", de: "Tempo & Halten: 210 Fragen", en: "Speed & Stopping: 210 Qs" },
-                    { fa: "اتوبان و سبقت: 200 سوال", ps: "اتوبان او سبقت: 200 پوښتنې", de: "Autobahn & Überholen: 200 Fragen", en: "Autobahn & Passing: 200 Qs" },
-                    { fa: "موتر، بایسکیل، موترسایکل و تخنیکی: 190 سوال", ps: "موټر، بایسکل، موټرسایکل او تخنیک: 190 پوښتنې", de: "Pkw, Rad, Motorrad & Technik: 190 Fragen", en: "Cars, Bikes, Motorcycles & Tech: 190 Qs" }
+                    { fa: "حق تقدم و تقاطع: 260 سوال", ps: "لومړیتوب او څلورلارې: 260 پوښتنې", de: "Vorfahrt & Kreuzung: 260 Fragen" },
+                    { fa: "تابلوها و اشاره‌ها: 240 سوال", ps: "لوحې او اشارې: 240 پوښتنې", de: "Schilder & Ampeln: 240 Fragen" },
+                    { fa: "سرعت و توقف: 210 سوال", ps: "سرعت او درېدل: 210 پوښتنې", de: "Tempo & Halten: 210 Fragen" },
+                    { fa: "اتوبان و سبقت: 200 سوال", ps: "اتوبان او سبقت: 200 پوښتنې", de: "Autobahn & Überholen: 200 Fragen" },
+                    { fa: "موتر، بایسکیل، موترسایکل و تخنیکی: 190 سوال", ps: "موټر، بایسکل، موټرسایکل او تخنیک: 190 پوښتنې", de: "Pkw, Rad, Motorrad & Technik: 190 Fragen" }
                 ];
                 box.innerHTML = "";
                 items.forEach(function (it) {
@@ -3483,8 +3276,6 @@
                     summaryTxt = "نمرې: " + correctCount + " له " + total + " سم (" + pct + "%) | غلط: " + wrongCount;
                 } else if (state.lang === "de") {
                     summaryTxt = "Ergebnis: " + correctCount + " von " + total + " richtig (" + pct + "%) | Falsch: " + wrongCount;
-                } else if (state.lang === "en") {
-                    summaryTxt = "Score: " + correctCount + " of " + total + " correct (" + pct + "%) | Wrong: " + wrongCount;
                 } else {
                     summaryTxt = "امتیاز شما: " + correctCount + " از " + total + " سوال درست (" + pct + "%) | اشتباه: " + wrongCount;
                 }
@@ -3832,7 +3623,7 @@
                 registerInlineServiceWorker();
                 startCarStickerLoop();
 
-                ["fa", "ps", "de", "en"].forEach(function (code) {
+                ["fa", "ps", "de"].forEach(function (code) {
                     var btn = document.getElementById("lang-btn-" + code);
                     if (btn) btn.onclick = function () { applyLanguage(code); };
                 });
